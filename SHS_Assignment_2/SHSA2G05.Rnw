@@ -10,6 +10,13 @@
 \usepackage[margin=10pt,font=small,labelfont=bf,format=hang]{caption}
 \usepackage{hyperref}                      % Hyperlinks and \url{}
 \usepackage{float}
+\usepackage{listings}
+\lstset{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  frame=single,
+  columns=fullflexible
+}
 \hypersetup{
     colorlinks=true, % Enable colored text for links instead of drawing boxes
     linkcolor=blue,  % Color for internal document links (e.g., sections, equations, figures, tables)
@@ -354,6 +361,7 @@ title(main = "Coronary mortality: IRR of smokers vs. nonsmokers by age group",
 @
 
   \item According to Figure~\ref{fig:fig_1}:
+  \label{}
   
   
 <<answers_5>>=
@@ -628,7 +636,7 @@ Note that, in models (\ref{eq:modelmain}) and (\ref{eq:modelinter})\footnote{You
   \item Note that the logarithm function in models (\ref{eq:modelmain}) and (\ref{eq:modelinter}) implies that we are assuming that the incidence rate varies exponentially with age. Is that assumption reasonable based on information provided by Figure \ref{fig:fig_1}? Why?
 
 
-No, it would not be reasonable. Taking into consideration that Figure \ref{fig:fig_1} displays the variation of the incidence rate ratio IRR across age groups rather than each individual incidence rate ($Ir_{ij}$), it does not provide enough information to make this assumption. A ratio only informs us about the relative relationship between the incidence rates of smokers and nonsmokers within each age group, not about how each individual incidence rate behaves as a function of age (for which we would need to plot the separate incidence rates on a logarithmic scale).
+No, this assumption cannot be assessed based on Figure \ref{fig:fig_1}. Taking into consideration that Figure \ref{fig:fig_1} displays the variation of the incidence rate ratio IRR across age groups rather than each individual incidence rate ($Ir_{ij}$), it does not provide enough information to make this assumption. A ratio only informs us about the relative relationship between the incidence rates of smokers and nonsmokers within each age group, not about how each individual incidence rate behaves as a function of age (for which we would need to plot the separate incidence rates on a logarithmic scale).
 
   \item Prove that, under model (\ref{eq:modelmain}), the age-adjusted expected IRR for smokers vs nonsmokers in group \(j\) does not depend on age and it is:
 
@@ -742,9 +750,77 @@ Which proves (\ref{eq:eq4}). Therefore, the age-adjusted expected IRR for smoker
 
   \item According to Figure \ref{fig:fig_1}, explain what sign (i.e., positive, negative or zero) do you expect for \(\delta_{1j}\) in model (\ref{eq:modelinter}).
  
-We expect all interaction parameters $\delta_{1j}$ ($j = 1, 2, 3, 4$) in model~(\ref{eq:modelinter}) to have a negative sign and to become increasingly negative as age increases.
+<<s3_ex4, echo=FALSE>>=
+irr_0     <- irr_all[1]    # IRR of baseline age group 
+irr_other <- irr_all[-1]   # IRRs of (j = 1, 2, 3, 4)
 
-From (\ref{eq:eq4}), we know that $\text{IRR}_0 = \exp(\beta_1)$ for the baseline group ($j=0$) and $\text{IRR}_j = \exp(\beta_1 + \delta_{1j})$ for $j \neq 0$. Since Figure~\ref{fig:fig_1} shows that the incidence rate ratio decreases consistently with age ($\text{IRR}_j < \text{IRR}_0$ for all $j = 1, 2, 3, 4$), we need $\beta_1 + \delta_{1j} < \beta_1$, which implies that $\delta_{1j}$ must be negative and become increasingly negative at every step.
+if (constant) {
+  # IRR is constant (aprox) across age groups
+  answer_3_4 <- paste0(
+    "We expect all interaction parameters $\\delta_{1j}$ ($j = 1, 2, 3, 4$) ",
+    "in model~(\\ref{eq:modelinter}) to be approximately zero ",
+    "($\\delta_{1j} \\approx 0$).\n\n",
+    "From (\\ref{eq:eq4}), we know that $\\text{IRR}_0 = \\exp(\\beta_1)$ for ",
+    "the baseline group ($j=0$) and $\\text{IRR}j = \\exp(\\beta_1 + \\delta{1j})$ ",
+    "for $j \\neq 0$. Since Figure~\\ref{fig:fig_1} shows that the incidence ",
+    "rate ratio remains roughly constant across age groups ($\\text{IRR}_j \\approx ",
+    "\\text{IRR}0$ for all $j = 1, 2, 3, 4$), we need $\\beta_1 + \\delta{1j} ",
+    "\\approx \\beta_1$, which implies that $\\delta_{1j}$ must be close to zero."
+  )
+} else if (all(irr_other < irr_0)) {
+  # all IRRs are smaller than the baseline IRR 
+  strictly_dec <- all(diff(irr_all) < 0)
+  answer_3_4 <- paste0(
+    "We expect all interaction parameters $\\delta_{1j}$ ($j = 1, 2, 3, 4$) ",
+    "in model~(\\ref{eq:modelinter}) to have a negative sign",
+    if (strictly_dec) " and to become increasingly negative as age increases" else "",
+    ".\n\n",
+    "From (\\ref{eq:eq4}), we know that $\\text{IRR}_0 = \\exp(\\beta_1)$ for ",
+    "the baseline group ($j=0$) and $\\text{IRR}j = \\exp(\\beta_1 + \\delta{1j})$ ",
+    "for $j \\neq 0$. Since Figure~\\ref{fig:fig_1} shows that the incidence ",
+    "rate ratio ",
+    if (strictly_dec) "decreases consistently with age" else "is lower than in the baseline group for all older age groups",
+    " ($\\text{IRR}_j < \\text{IRR}_0$ for all $j = 1, 2, 3, 4$), we need ",
+    "$\\beta_1 + \\delta_{1j} < \\beta_1$, which implies that $\\delta_{1j}$ ",
+    "must be negative",
+    if (strictly_dec) " and become increasingly negative at every step." else "."
+  )
+} else if (all(irr_other > irr_0)) {
+  # all IRRs are greater than the baseline IRR
+  strictly_inc <- all(diff(irr_all) > 0)
+  answer_3_4 <- paste0(
+    "We expect all interaction parameters $\\delta_{1j}$ ($j = 1, 2, 3, 4$) ",
+    "in model~(\\ref{eq:modelinter}) to have a positive sign",
+    if (strictly_inc) " and to become increasingly positive as age increases" else "",
+    ".\n\n",
+    "From (\\ref{eq:eq4}), we know that $\\text{IRR}_0 = \\exp(\\beta_1)$ for ",
+    "the baseline group ($j=0$) and $\\text{IRR}j = \\exp(\\beta_1 + \\delta{1j})$ ",
+    "for $j \\neq 0$. Since Figure~\\ref{fig:fig_1} shows that the incidence ",
+    "rate ratio ",
+    if (strictly_inc) "increases consistently with age" else "is higher than in the baseline group for all older age groups",
+    " ($\\text{IRR}_j > \\text{IRR}_0$ for all $j = 1, 2, 3, 4$), we need ",
+    "$\\beta_1 + \\delta_{1j} > \\beta_1$, which implies that $\\delta_{1j}$ ",
+    "must be positive",
+    if (strictly_inc) " and become increasingly positive at every step." else "."
+  )
+} else {
+  # mixed signs (some IRRs above and some below the baseline IRR)
+  answer_3_4 <- paste0(
+    "We expect the interaction parameters $\\delta_{1j}$ ($j = 1, 2, 3, 4$) ",
+    "in model~(\\ref{eq:modelinter}) to have mixed signs (some positive and ",
+    "some negative, depending on the age group).\n\n",
+    "From (\\ref{eq:eq4}), we know that $\\text{IRR}_0 = \\exp(\\beta_1)$ for ",
+    "the baseline group ($j=0$) and $\\text{IRR}j = \\exp(\\beta_1 + \\delta{1j})$ ",
+    "for $j \\neq 0$. Since Figure~\\ref{fig:fig_1} shows that some older age ",
+    "groups have a higher incidence rate ratio than the baseline group ",
+    "($\\text{IRR}j > \\text{IRR}_0$, requiring $\\delta{1j} > 0$) while ",
+    "others have a lower one ($\\text{IRR}_j < \\text{IRR}_0$, requiring ",
+    "$\\delta_{1j} < 0$), the sign of $\\delta_{1j}$ will vary across age groups."
+  )
+}
+@
+
+\Sexpr{answer_3_4}
   
 
   \item Now, we fit models (\ref{eq:modelmain}) and (\ref{eq:modelinter}) in R:
@@ -971,8 +1047,548 @@ if (identical_res && n_par == n_obs) {
 
 \section{Discussion}
 \label{sec:section4}
+Based on the results of this analysis of the breslow data, discuss, in no more than 10 lines, about if smoking is a risk factor for coronary artery disease. Specifically, take into account concepts such as the data context, the modeling approach and the role of age.\\
+
+<<Disc, echo=FALSE>>=
+
+constant <- (irr_max / irr_min) < 1.2
+trends <- if (all(diff(irr_all) < 0)) {
+  c("greater", "decreases")                        # strictly decreasing
+} else if (all(diff(irr_all) > 0)) {
+  c("smaller", "increases")                        # strictly increasing
+}
+
+irs <- if(all(diff(Ir_IRR$Smokers_Ir)>0)) {
+  "decrease"
+  } else if(all(diff(Ir_IRR$Smokers_Ir)<0)) {
+    "increase"
+  } else {"do not vary consistently"}
+irns <- if(all(diff(Ir_IRR$Nonsmokers_Ir)>0)) {
+  "decrease"
+} else if(all(diff(Ir_IRR$Nonsmokers_Ir)<0)) {
+    "increase"
+  } else {"do not vary consistently"}
+
+
+s1 <- paste0("Through the analysis of the Breslow data, we have observed that smoking is", if (all(Ir_IRR$IRR <= 1)) " not", " associated with higher coronary mortality rates. ")
+s2 <- paste0("More specifically, the relative difference in mortality rates between smokers and nonsmokers is ", if (constant) "constant in all age groups", if (!constant) trends[1], " in younger age groups, as the incidence rate ratio ", trends[2], " with age. ")
+
+s3 <- if(irs==irns) {paste0("We have also observed that coronary mortality rates ",irs," with age, regardless of smoking status. ")} else {paste0("We have also observed that coronary mortality rates for smoking people ", irs, " with age while the rates for non-smoking people ", irns, " with age. ")}
+
+s4 <- if(irs==irns & irs== "do not vary"){paste0("Therefore, we do not have enough evidence to conclude that age acts as an effect modifier of the association between smoking and coronary mortality. ")} else {paste0("Therefore, we have evidence to conclude that age acts as an effect modifier of the association between smoking and coronary mortality. ")}
+
+s5 <- if(df_res==0){paste0("However, the quantitative estimates from the interaction model should be interpreted with caution, since the model is saturated and may be overfitted. ")}
+
+s6 <- paste0("Furthermore, the study includes exclusively male British physicians, which significantly limits the generalizability of the results to the general population. Finally, survivor bias could potentially contribute to the weaker association observed in older age groups, as more susceptible smokers may have experienced coronary events or died at younger ages. However, this possibility cannot be confirmed using the available data.")
+
+@
+
+
+\Sexpr{s1}\Sexpr{s2}\Sexpr{s3}\Sexpr{s4}\Sexpr{s5} \\
+
+\Sexpr{s6}
 
 \section{Use of artificial intelligence (AI) technologies}
+\label{sec:section5}
+\subsection{Instructions}
+
+For the completion of this assignment, restricted use of Artificial Intelligence (AI) technologies is permitted. Specifically, the use of AI is allowed exclusively for the following tasks:
+
+\begin{itemize}
+    \item Literature or information search
+    \item Linguistic proofreading and/or translation of text
+    \item Help with \LaTeX{} code
+    \item Review of R code that has been previously created by the students without the use of AI
+\end{itemize}
+
+\begin{enumerate}
+    \item Clearly and thoroughly identify which contents and results presented in this work have been generated using AI. For each of these contents and results, specify:
+    \begin{itemize}
+        \item Identification of the content (e.g., table, figure, R chunk, interpretation, summarization, translation, etc.)
+        \item Name and version of the AI
+        \item Prompt (question or questions asked to the AI)
+    \end{itemize}
+
+    \item Write a detailed critical reflection on how the use of the AI tools for this assignment has influenced both the process and the final outcome of the activity.
+\end{enumerate}
+
+Lack of transparency regarding the use of AI in this assignment will be considered academic misconduct and may result in a partial or total penalty on the grade for this activity, or more severe sanctions in serious cases.
+
+All authors (i.e., signatories) of this work share equal responsibility for its content and for the methods used to obtain the results.
+
+In general, committing any irregularity in any assessment activity (academic fraud, plagiarism, or improper use of AI, unless explicitly authorized in the course syllabus) that could lead to a significant change in the grade will result in a score of 0 for that assessment. Independent of this, a disciplinary procedure may be initiated against any student committing such irregularities.
+
+\subsection{Translation of images to LaTeX}
+\textbf{AI tool:} ChatGPT-6\\
+\textbf{Developer:} OpenAI\\
+\textbf{Prompt:} Translate these images into LaTeX. \\
+\begin{figure}[H]
+  \centering
+
+  \begin{minipage}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figure/capt_1.png}
+    \caption{Image 1 of the assignment statement given to ChatGPT to translate into \LaTeX{}.}
+    \label{fig:fig_ai1}
+  \end{minipage}
+  \hfill
+  \begin{minipage}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figure/capt_2.png}
+    \caption{Image 2 of the assignment statement given to ChatGPT to translate into \LaTeX{}.}
+    \label{fig:fig_ai2}
+  \end{minipage}
+\end{figure}
+
+\textbf{Answer:}
+
+Here is the LaTeX transcription of both images, preserving the section structure, wording, table, equations, and instructions. I’ve formatted it so you can copy it directly into your .tex document.
+\begin{lstlisting}
+\section{Introduction}
+
+In 1961, Doll and Hill\textsuperscript{[1]} sent out a questionnaire to all men on the British Medical Register asking about their smoking habits. Almost 70\% of such men replied. Death certificates were obtained for medical practitioners and causes of death were assigned on the basis of these certificates. The breast data set\textsuperscript{[2]} (attached in the browser, RData file) contains the person-years of observations and deaths from coronary artery disease accumulated during the first ten years of the study. Such data are shown in Table 1.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{c|cc|cc}
+ & \multicolumn{2}{c|}{Person-years} & \multicolumn{2}{c}{Coronary deaths} \\
+Age & Nonsmokers & Smokers & Nonsmokers & Smokers \\
+\hline
+35--44 & 18970 & 52407 & 2 & 32 \\
+45--54 & 10673 & 43248 & 12 & 104 \\
+55--64 & 570 & 28612 & 28 & 206 \\
+65--74 & 2585 & 12663 & 28 & 102 \\
+75--84 & 1462 & 5317 & 31 & 102 \\
+\hline
+\end{tabular}
+\caption{Data on coronary death rates.}
+\end{table}
+
+The aim of this exercise is to analyse the relationship between incidence of coronary
+deaths (outcome of interest) and smoking status (exposure of interest), taking into
+account the possible role of age (as a potential confounder or as a potential effect
+modifier). Specifically:
+
+\begin{itemize}
+    \item In Section 2, you will estimate incidence rates of coronary mortality and
+    incidence rate ratios associated to smoking status for different age groups.
+    You also will perform a data visualization.
+
+    \item In Section 3, you will use the Poisson regression model to estimate the
+    incidence rate of coronary mortality as a function of smoking status, taking into
+    account age as potential confounder or potential effect modifier.
+
+    \item In Section 4, you will summarize the results of your analysis.
+\end{itemize}
+
+\section{Comparing incidence rates}
+
+\begin{enumerate}
+    \item Add extra columns in Table 1 for:
+
+    \begin{enumerate}
+        \item[(a)] $IR_{ij}$, the sample coronary death rates per 1000 person-years
+        for smoking status $i$ ($i=0$ for nonsmokers and $i=1$ for smokers) in
+        age group $j$ ($j=0,1,\ldots,4$ for 35--44, 45--54, 55--64, 65--74,
+        75--84, respectively) (two columns, one for each smoking status).
+
+        \item[(b)] $RR_j = \dfrac{IR_{1j}}{IR_{0j}}$, the incidence rate ratio for
+        smokers vs. nonsmokers in age group $j$ (one column).
+    \end{enumerate}
+
+    Print the updated table as Table 2, with a proper caption.
+
+    \textbf{Show your code here for creating Table 2.}
+
+    \item For age group 45--54, complete the following sentences with numbers and
+    proper units (using \textbackslash Sexp in your Rnw document):
+
+    \begin{enumerate}
+        \item[(a)] The incidence rate among smokers was \ldots
+        \item[(b)] The incidence rate among nonsmokers was \ldots
+        \item[(c)] The incidence rate ratio was \ldots
+        \item[(d)] The $p$-value of the Wald test to decide if the incidence rate
+        among smokers is the same than among nonsmokers was \ldots
+        \item[(e)] Write a paragraph for the interpretation of previous results
+        (including all quantities).
+    \end{enumerate}
+
+    \item For age group 75--84, complete the following sentences with numbers and
+    proper units (using \textbackslash Sexp in your Rnw document):
+
+    \begin{enumerate}
+        \item[(a)] The incidence rate among smokers was \ldots
+        \item[(b)] The incidence rate among nonsmokers was \ldots
+        \item[(c)] The incidence rate ratio was \ldots
+        \item[(d)] The $p$-value of the Wald test to decide if the incidence rate among smokers is the same than among nonsmokers was \ldots
+        \item[(e)] Write a paragraph for the interpretation of previous results
+        (including all quantities).
+    \end{enumerate}
+
+    \item Create a graphical visualization, named Figure 1, as follows:
+
+    \begin{enumerate}
+        \item[(a)] Figure 1 must include two plots, one of them on the left and
+        another on the right. Hint: Use \texttt{par(mfrow = c(1, 2))}.
+
+        \item[(b)] Both plots must represent age groups in the horizontal axis and
+        incidence rate ratios in the vertical axis.
+
+        \item[(c)] The plot on the right must represent the incidence rate ratios
+        in logarithmic scale but its labels must be shown in the natural scale.
+        Hint: Use \texttt{plot(log = "y", \ldots)}.
+
+        \item[(d)] Both plots must include proper labels in both axes and proper ticks labels. Specifically, horizontal axis must show labels 35--44, 45--54, \ldots and the vertical axis must show the same sequence of values in both plots. Hint: Use
+
+\begin{verbatim}
+plot(..., ylim = ..., xaxt = "n")
+axis(1, at = ..., labels = ...)
+\end{verbatim}
+
+        \item[(e)] Figure 1 must use a single title shared by the two plots.
+        Hint: Use
+
+\begin{verbatim}
+par(mfrow = c(1, 2), oma = c(0, 0, ..., 0))
+plot(...) # left plot
+plot(...) # right plot
+title(..., outer = TRUE, line = ...)
+\end{verbatim}
+
+        \item[(f)] Figure 1 must include a detailed caption.
+
+    \end{enumerate}
+
+    \textbf{Show your R code here for creating Figure 1.}
+
+    \item According to Figure 1:
+
+    \begin{enumerate}
+        \item[(a)] Is the rate ratio greater than 1 for all age groups? What does it mean?
+        \item[(b)] Is the rate ratio constant over age groups? What does it mean?
+    \end{enumerate}
+
+\end{enumerate}
+\end{lstlisting}
+Note: I kept the original wording, including grammatical phrasing, as closely as possible. I also used verbatim blocks for the R code hints so the LaTeX compiles without requiring special escaping.
+If you'd like, I can also convert this into a complete compilable LaTeX document with the required packages and formatting.
+
+\textbf{Use:} Some minor formatting adjustments were made to this code to more closely match the original problem statement. This was used to reproduce the original assignment on sections \ref{sec:introduction} and \ref{sec:section2}, and used as starting point for the current document.
+
+\subsection{R code assistance}
+\textbf{AI tool:} ChatGPT-6 \\
+\textbf{Developer:} OpenAI \\
+\textbf{Prompt:} How can I write a function in base R that collapses a character vector into a single string separated by commas and 'and' before the last element? For example: c('A') -> 'A', c('A', 'B') -> 'A and B', and c('A', 'B', 'C') -> 'A, B and C'. \\
+\textbf{Answer:}
+You can do this with a simple base R function using paste() and indexing to handle the last element separately.
+\begin{lstlisting}
+collapse_and <- function(x) {
+  n <- length(x)
+
+  if (n == 0) return("")
+  if (n == 1) return(x)
+  if (n == 2) return(paste(x, collapse = " and "))
+
+  paste(paste(x[-n], collapse = ", "), x[n], sep = " and ")
+}
+\end{lstlisting}
+
+Examples
+\begin{lstlisting}
+collapse_and(c("A"))
+# "A"
+
+collapse_and(c("A", "B"))
+# "A and B"
+
+collapse_and(c("A", "B", "C"))
+# "A, B and C"
+
+collapse_and(c("A", "B", "C", "D"))
+# "A, B, C and D"
+\end{lstlisting}
+
+How it works
+\begin{itemize}
+  \item length(x) gets the number of elements.
+  \item x[-n] selects all elements except the last.
+  \item x[n] selects the last element.
+  \item paste(x[-n], collapse = ", ") joins all but the last with commas.
+  \item The final paste(..., sep = " and ") appends the last element with " and ".
+\end{itemize}
+
+A shorter alternative
+If you prefer a more compact function, you can use:
+
+\begin{lstlisting}
+collapse_and <- function(x) {
+  if (length(x) <= 2) {
+    paste(x, collapse = " and ")
+  } else {
+    paste(paste(x[-length(x)], collapse = ", "),
+          x[length(x)], sep = " and ")
+  }
+}
+\end{lstlisting}
+
+The first version is a bit more robust for empty vectors (character(0)), while both handle your examples correctly.
+
+\textbf{Use:} After adapting this code, it was implemented in Section \ref{sec:section2}, exercise 5, on the chunk \texttt{answers\_5}.
+
+\subsection{R code assistance - string matching}
+\textbf{AI tool:} Claude Opus 5.5 \\
+\textbf{Developer:} Anthropic \\
+\textbf{Prompt:} Com es poden seleccionar elements d'un vector de R que comencin per una paraula i continguin un caràcter concret? \\
+\textbf{Answer:}
+Per seleccionar els elements que comencen per una paraula i contenen un caràcter concret, tens dues funcions: \texttt{grepl()}, que retorna \texttt{TRUE/FALSE} per a cada element, i \texttt{grep()}, que retorna directament les posicions o, si li ho demanes, els valors.
+Farem servir aquest vector d'exemple:
+\begin{lstlisting}
+x <- c("casa_gran", "casament", "casa-petita", "cotxe_casa", "casa_blava")
+\end{lstlisting}
+Amb \texttt{grepl()}
+Una sola expressió regular:
+
+\begin{lstlisting}
+x[grepl("^casa.*_", x)]
+\end{lstlisting}
+
+\texttt{.*\_} vol dir "qualsevol cosa i després un \texttt{\_"}.
+
+Amb \texttt{grep()}:
+
+\texttt{grep()} retorna posicions per defecte. Amb \texttt{value = TRUE} retorna els elements:
+
+\begin{lstlisting}
+grep("^casa.*_", x)
+#> 1 5
+grep("^casa.*_", x, value = TRUE)
+#> "casa_gran"  "casa_blava"
+\end{lstlisting}
+
+\textbf{Use:} This functions was used as part of the code of exercises 7 and 8 of section \ref{sec:section3}. 
+
+\subsection{R code assistance - vector comparison}
+\textbf{AI tool:} Claude Opus 5.5 \\
+\textbf{Developer:} Anthropic \\
+\textbf{Prompt:} Com es poden seleccionar elements d'un vector de R que comencin per una paraula i continguin un caràcter concret? \\
+\textbf{Answer:}
+Per comprovar si dos vectors numèrics tenen el mateix contingut pots fer servir \texttt{all.equal()}. Compara els valors amb una petita tolerància numèrica, de manera que no et fallarà per errors d'arrodoniment de coma flotant.
+
+\begin{lstlisting}
+x <- c(1, 2, 3)
+y <- c(1, 2, 3)
+
+all.equal(x, y)
+#> TRUE
+\end{lstlisting}
+
+\textbf{Use:} This functions was used as part of the code of exercise 8 of section \ref{sec:section3}. Our familiarity with R is limited, so we need help finding specific functions and libraries.
+
+\subsection{Bibliography finding}
+\textbf{AI tool:} Claude Opus 5.5 \\
+\textbf{Developer:} Anthropic \\
+\textbf{Prompt:} What is a statistical model with as many parameters as observations called, and why does it fit the data perfectly? Please cite academic references (author, title, year and chapter if possible), and only cite sources you are
+sure exist.\\
+\textbf{Answer:}
+
+\textbf{The saturated model}
+A saturated model has as many parameters as observations: n parameters for n observations. Each observation effectively gets its own parameter (Agresti, 2013, ch. 4).
+
+\textbf{Why it fits the data perfectly}
+Likelihood view (GLMs). In a generalized linear model, the saturated model gives each observation its own mean $\mu_i$. The maximum likelihood estimate is simply $\hat{\mu_i} = y_i$, so every fitted value equals its observed value. No other model with the same distribution can reach a higher log-likelihood (Agresti, 2013, ch. 4).
+This is why the saturated model is the benchmark for the deviance:
+$D = 2 [\ell (saturated) - \ell (fitted model)]$
+The saturated model has deviance 0 by definition. A model's deviance measures how far it falls short of this perfect fit (Agresti, 2013, ch. 4).
+
+\textbf{Least-squares view.} 
+
+When the number of parameters p equals or exceeds the number of observations n, least squares finds coefficients that reproduce the data exactly. The residuals are zero whether or not there is any real relationship between the variables (James et al., 2021, section 6.4).
+
+\textbf{References}
+Agresti, A. (2013). Categorical Data Analysis (3rd ed.). Wiley. Chapter 4: Introduction to Generalized Linear Models.
+James, G., Witten, D., Hastie, T., \& Tibshirani, R. (2021). An Introduction to Statistical Learning (2nd ed.). Springer. Chapter 2 and Section 6.4: Considerations in High Dimensions.
+
+
+\textbf{Use:} After reviewing the sources, they were used as part of the bibliography for this project.
+
+\subsection{Rnw code assistance - hyper-references}
+\textbf{AI tool:} Copilot \\
+\textbf{Developer:} Microsoft \\
+\textbf{Prompt:} In a .rnw document, if I want to reference an equation defined like this: \\begin\{equation*\}, is it handled in the same way as a normal numbered equation? \\
+\textbf{Answer:}
+\begin{lstlisting}
+No. In LaTeX (and therefore in an .Rnw document), equation* is the unnumbered version of the equation environment (provided by amsmath).
+
+For example:
+
+\begin{equation*}
+E = mc^2
+\end{equation*}
+
+produces an equation with no equation number, so: \label{eq:energy} inside that environment will not create a usable reference. Consequently, \ref{eq:energy} will not work as expected.
+
+To reference an equation, use the numbered equation environment:
+\begin{equation}
+\label{eq:energy}
+E = mc^2
+\end{equation}
+
+and later:
+
+Equation~\eqref{eq:energy}
+
+which prints something like:
+
+Equation (1)
+
+If you want the equation unnumbered but still refer to it
+You generally cannot do this automatically. A few alternatives are:
+
+1. Use a numbered equation and suppress the displayed number manually (not usually recommended).
+
+
+2. Create a custom tag with \tag{}:
+
+
+\begin{equation}
+\tag{A}
+\label{eq:A}
+E = mc^2
+\end{equation}
+Then \eqref{eq:A} produces (A).
+
+3. Use \notag or \nonumber inside aligned environments when only some lines should be unnumbered.
+
+In an .Rnw file, Sweave/knitr does not change this behavior; equation referencing works exactly as in ordinary LaTeX.
+
+\end{lstlisting}
+
+\textbf{Use:} We have used this query in section \ref{sec:section3} to clear up some confusion from our part for the use of references when it comes to unnumbered equations. We wanted to reference the demonstration of the expectation of the coronary deaths rate, and then noticed that in the assignment it was not defined as a numbered equation. In the end, we decided to follow copilot's instructions and tag the equation with a letter to letter on reference it.
+
+\subsection{\LaTeX code assistance}
+\textbf{AI tool:} ChatGPT 6 \\
+\textbf{Developer:} OpenIA \\
+\textbf{Prompt:} Necessit mostrar un codi Latex al meu pdf que estic generant en Latex, però no vull que compili. Com ho puc fer??\\
+\textbf{Answer:}
+Per mostrar codi LaTeX literalment dins del teu PDF, sense que s'interpreti ni es compili, tens diverses opcions.
+1. Utilitzar verbatim (la més senzilla)
+És ideal per mostrar fragments de codi tal com els has escrit.
+\begin{lstlisting}
+\begin{verbatim}
+\documentclass{article}
+\begin{document}
+Hello world.
+\end{document}
+\end{verbatim}
+\end{lstlisting}
+
+
+El contingut apareixerà al PDF com a text literal, sense executar-se.
+2. Utilitzar listings (recomanada per a codi més elaborat)
+Al preàmbul del document:
+\\usepackage{listings}
+
+
+I allà on vulguis mostrar el codi:
+\begin{lstlisting}[escapeinside={(*}{*)}]
+\begin{lstlisting}
+\documentclass{article}
+\usepackage{amsmath}
+
+\begin{document}
+\[
+E = mc^2
+\]
+\end{document}
+(*\textbackslash end\{lstlisting\}*)
+\end{lstlisting}
+
+
+Aquesta opció permet personalitzar l'aparença del codi (colors, marges, numeració de línies, etc.).
+
+Per exemple, pots afegir:
+\begin{lstlisting}
+\lstset{
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    frame=single
+}
+\end{lstlisting}
+
+
+Quina et recomano?\\
+- verbatim: si només vols ensenyar un fragment de codi ràpidament.\\
+- listings: si estàs preparant un document acadèmic o un informe i vols que el codi tingui una presentació més professional.
+Important: Si el codi conté \\end{verbatim}, no pots utilitzar verbatim directament, perquè tancaria l'entorn abans d'hora. En aquest cas, és millor utilitzar listings.
+
+\textbf{Use:} When including responses from AI models that contain code, we needed a way to prevent that code from being compiled. We have primarily used code listings throughout section \ref{sec:section5}, as some of the codes include verbatim environments.
+
+\subsection{Image layout}
+\textbf{AI tool:} ChatGPT 6 \\
+\textbf{Developer:} OpenIA \\
+\textbf{Prompt:} 
+\begin{lstlisting}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.5\textwidth]{figure/capt_1.png}
+  \caption{Image 1 of the assignment statement given to ChatGPT to translate into \LaTeX{}.}
+  \label{fig:fig_ai1}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.5\textwidth]{figure/capt_2.png}
+  \caption{Image 2 of the assignment statement given to ChatGPT to translate into \LaTeX{}.}
+  \label{fig:fig_ai2}
+\end{figure}
+\end{lstlisting}
+
+Ara vull que aquestes dues figures quedin una al costat de l'altre. Estic treballant en Rnw.\\
+\textbf{Answer:}
+Com que treballes amb un fitxer Rnw (Sweave), pots fer-ho directament amb LaTeX utilitzant dues minipage dins d'un mateix entorn figure.
+
+Substitueix el teu codi per aquest:
+\begin{lstlisting}
+\begin{figure}[H]
+  \centering
+
+  \begin{minipage}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figure/capt_1.png}
+    \caption{Image 1 of the assignment statement given to ChatGPT to translate into \LaTeX{}.}
+    \label{fig:fig_ai1}
+  \end{minipage}
+  \hfill
+  \begin{minipage}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figure/capt_2.png}
+    \caption{Image 2 of the assignment statement given to ChatGPT to translate into \LaTeX{}.}
+    \label{fig:fig_ai2}
+  \end{minipage}
+
+\end{figure}
+\end{lstlisting}
+
+Alguns detalls importants\\
+- minipage: permet posar les dues imatges una al costat de l'altra.\\
+- 0.48\\textwidth: cada imatge ocupa el 48\% de l'amplada del text.\\
+- \\hfill: introdueix espai horitzontal entre les dues imatges.\\
+- \\caption: manté un peu de figura independent per a cadascuna.\\
+- \\label: permet referenciar-les independentment amb \\ref\{fig:fig\_ai1\} i \\ref\{fig:fig\_ai2\}.\\
+
+Nota: Si vols que les dues imatges tinguin una única numeració (per exemple, Figura 1a i Figura 1b), et recomanaria utilitzar el paquet subcaption.
+
+\textbf{Use:} We have used this LaTeX code (based on our own code) to arrange the images \ref{fig:fig_ai1} and \ref{fig:fig_ai2} in a single row. Since our knowledge of LaTeX layout is limited, we relied on AI tools to achieve the desired result.
+
+\subsection{Critical reflection}
+
+The use of artificial intelligence technologies has served as a helpful support tool throughout the project. Specifically, it has allowed us to expedite the initial stages by providing a starting LaTeX code. Furthermore, it has helped resolve questions regarding both the layout and the compilation of the LaTeX document. That said, most of the code required modifications—either to tailor it to our specific project or because it contained errors.\\
+
+Additionally, since our primary programming environment is Python rather than R, we encountered some specific questions regarding built-in functions. AI tools helped us address these issues and facilitated the transition between the two languages.\\
+
+Finally, we utilized AI to streamline the search for specific literature. This transformed a time-consuming task into a much simpler process by providing an initial starting point.\\
+
+In short, AI has enabled us to focus on the project's content by assisting with technical details and formatting. Nevertheless, it remained necessary to critically review both the code and the literature provided, both to avoid errors and to ensure learning throughout the process. At no point has AI replaced critical thinking or the learning process.
 
 \section*{References}
 \label{sec:references}
@@ -989,12 +1605,10 @@ if (identical_res && n_par == n_obs) {
     1985;109--143. Springer-Verlag.
     
     \item[{\hypertarget{ref:james}{[3]}}]
-    James G, Witten D, Hastie T, Tibshirani R. An Introduction to Statistical
-    Learning with Applications in R. 2nd ed. Springer; 2021. Section 6.4.2.
+    James G, Witten D, Hastie T, Tibshirani R. An Introduction to Statistical Learning with Applications in R. 2nd ed. Springer; 2021. Section 6.4.2.
 
     \item[{\hypertarget{ref:agresti}{[4]}}]
-    Agresti A. Categorical Data Analysis. 3rd ed. Hoboken, NJ: John Wiley \&
-    Sons; 2013.
+    Agresti A. Categorical Data Analysis. 3rd ed. Hoboken, NJ: John Wiley \& Sons; 2013.
 \end{description}
 
 \end{document}
