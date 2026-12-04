@@ -1,0 +1,176 @@
+\documentclass[10pt,a4paper]{article}
+
+% Page layout and typography
+\usepackage[margin=0.78in,top=0.62in,bottom=0.62in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage{fancyvrb}
+\usepackage{setspace}
+
+\hypersetup{
+  colorlinks=true,
+  urlcolor=blue,
+  linkcolor=black,
+  citecolor=black
+}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt}
+\setlength{\textfloatsep}{8pt}
+\setlength{\intextsep}{8pt}
+\setlist[enumerate]{leftmargin=2.1em,itemsep=4pt,topsep=4pt}
+\setlist[itemize]{leftmargin=2em,itemsep=2pt,topsep=3pt}
+
+% Heading style: bold serif headings with compact spacing
+\titleformat{\section}
+  {\normalfont\bfseries\Large}{\thesection}{0.8em}{}
+\titlespacing*{\section}{0pt}{11pt}{5pt}
+\titleformat{\subsection}
+  {\normalfont\bfseries\large}{\thesubsection}{0.8em}{}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+\titleformat{\subsubsection}
+  {\normalfont\bfseries\normalsize}{\thesubsubsection}{0.8em}{}
+\titlespacing*{\subsubsection}{0pt}{8pt}{3pt}
+
+% Grey R-code panels with syntax colouring
+\definecolor{codebg}{RGB}{244,244,244}
+\definecolor{codecomment}{RGB}{105,105,105}
+\definecolor{codeblue}{RGB}{0,65,150}
+\definecolor{codegreen}{RGB}{0,105,45}
+\lstdefinestyle{rpanel}{
+  language=R,
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{codeblue},
+  commentstyle=\color{codecomment},
+  stringstyle=\color{codegreen},
+  backgroundcolor=\color{codebg},
+  frame=none,
+  rulecolor=\color{codebg},
+  showstringspaces=false,
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  xleftmargin=7pt,
+  xrightmargin=5pt,
+  aboveskip=3pt,
+  belowskip=3pt,
+  literate={~}{{\textasciitilde}}1
+}
+\newcommand{\rcode}[1]{%
+  \begin{lstlisting}[style=rpanel]
+#1
+  \end{lstlisting}%
+}
+
+\begin{document}
+
+\section{Introduction}
+
+The aim of this assignment is to fit linear regression models with transformed variables
+and interpret the fitted models in the original space of the variables. Data modeling will
+be performed using the R package \texttt{lm}. You will apply the methods in two independent
+data modeling problems, which are introduced in sections 2 and 3, respectively.
+
+\section{Head circumference growth in children}
+
+In this data analysis problem, our aim is to model and interpret the relationship between
+standards\footnote{A kind of population average.} of head circumference, in girls and boys, and age, from birth to 5 years. You
+will work with data provided by the World Health Organization (WHO).
+
+\subsection{Data}
+
+You will work with data on standards for head circumference in girls and boys from
+birth to 5 years, according to data provided by the WHO. The data files of interest
+are \texttt{hfa-girls-0-5-zscores.xlsx} and \texttt{hfa-boys-0-5-zscores.xlsx}, for girls and
+boys, respectively, which can be downloaded from
+\href{https://www.who.int/tools/child-growth-standards/standards/head-circumference-for-age}{https://www.who.int/tools/child-growth-standards/standards/head-circumference-for-age}.
+To download these files, go to section ``Tables'', subsections ``z-scores: girls'' and
+``z-scores: boys'', and then download the Excel files under labels ``Girls table- Head circumference for age: Birth to 5 years (z-scores)'' and ``Boys table- Head circumference for age: Birth to 5 years (z-scores)''. In
+each of the two xlsx files, the variables of interest are the age in months and the mean\footnote{M is a mean value because it represents an average (standard) of the age-specific head circumferences in the population.} head circumference in cm, M. Once you have downloaded the xlsx files:
+
+\begin{enumerate}
+\item Read each of the xlsx files into a \texttt{data.frame}. Hint: You can use the \texttt{read.xlsx()} function in the R package \texttt{readxl}.
+\item Merge the two \texttt{data.frames} in a single one, including three columns: age, head circumference for girls and head circumference for boys.
+\item Exclude data at birth (i.e., at month 0).
+\item Relabel the columns of the final \texttt{data.frame} properly.
+\end{enumerate}
+
+\textbf{Show here your R code to get your final \texttt{data.frame}.}
+
+\subsection{Data visualization}
+
+In this section, you will graphically explore the relationship between head circumference
+and age. First, you will create and show a figure and then, you will be asked for an
+interpretation.
+
+\subsubsection{Plot design}
+
+Create a graphical visualization of the data, named Figure 1, as follows:
+
+\newpage
+
+\begin{enumerate}
+\item Figure 1 must include two plots, one of them on the left and another on the right.
+
+\textbf{Hint:} Use \texttt{par(mfrow = c(1, 2), \ldots)}.
+
+\item Both plots must represent age (in months) in the horizontal axis and head circumference (in cm) in the vertical axis.
+
+\item In each of the two plots, represent girls and boys all together, using different colors and symbols to distinguish sexes. Include a legend in the plot to identify sexes.
+
+\item The plot on the right must represent the age in logarithmic scale but its labels values must be shown in the natural scale (i.e. in months instead of in logarithm of months, which would not make sense). \textbf{Hint:} Use \texttt{plot(log = "x", \ldots)}.
+
+\item For the sake of comparability, both plots must show the same labels values for the vertical axis. For the horizontal axis, left plot must show labels values in arithmetic progression (e.g., 0, 10, 20, 30, \ldots), while right plot must show labels values in geometric progression of ratio 2 (e.g., 1, 2, 4, 8, \ldots). Your code should not depend on data values (e.g., if values of head circumference or age in the data set change, axes labels values should update automatically). \textbf{Hint:} Use, if needed,
+
+\begin{lstlisting}[style=rpanel]
+> # you need to fill in "..." with convenient values and/or argument = value
+> plot(..., ylim = ..., xaxt = "n", yaxt = "n")
+> axis(1, at = ...)
+> axis(2, at = ...)
+\end{lstlisting}
+
+\item Figure 1 must show a single title shared by the two plots, instead of a main for each plot. \textbf{Hint:} Use
+
+\begin{lstlisting}[style=rpanel]
+> # you need to fill in "..." with convenient values and/or argument = value
+> par(mfrow = c(1, 2), oma = c(0, 0, ..., 0))
+> plot(..., main = "") # left plot
+> plot(..., main = "") # right plot
+> title(..., outer = TRUE, line = ...)
+\end{lstlisting}
+
+\item Figure 1 must include a detailed caption.
+\end{enumerate}
+
+\textbf{Show here your R code to create Figure 1.}
+
+\subsubsection{Interpretation}
+
+Explain (maximum 60 words) how Figure 1 can help in assuming an appropriate functional
+relationship between head circumference and age.
+
+\subsection{Modeling}
+
+The investigators suspect that head circumference grows with age in a logarithmic fashion.
+Hence, they are interested in fitting the following regression model, separately for girls and
+boys (i.e., two separate models to be fitted):
+
+\begin{equation}
+\mathrm{M} = \beta_0 + \beta_1 \log(\mathrm{Month}) + \epsilon,
+\qquad \epsilon \sim \mathcal{N}(0,\sigma^2),
+\end{equation}
+where $\beta_1$ is the coefficient of interest to be estimated and $\epsilon$ is the usual normally distributed
+error term.
+
+Assuming that M in model equation (1) is measured in cm, what are the units of $\beta_0$, $\beta_1$
+and $\sigma$? Why?
+
+\end{document}

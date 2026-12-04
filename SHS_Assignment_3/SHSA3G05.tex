@@ -1,0 +1,245 @@
+\documentclass[a4paper,10pt]{article}\usepackage[]{graphicx}\usepackage[]{xcolor}
+% maxwidth is the original width if it is less than linewidth
+% otherwise use linewidth (to make sure the graphics do not exceed the margin)
+\makeatletter
+\def\maxwidth{ %
+  \ifdim\Gin@nat@width>\linewidth
+    \linewidth
+  \else
+    \Gin@nat@width
+  \fi
+}
+\makeatother
+
+\definecolor{fgcolor}{rgb}{0.345, 0.345, 0.345}
+\newcommand{\hlnum}[1]{\textcolor[rgb]{0.686,0.059,0.569}{#1}}%
+\newcommand{\hlsng}[1]{\textcolor[rgb]{0.192,0.494,0.8}{#1}}%
+\newcommand{\hlcom}[1]{\textcolor[rgb]{0.678,0.584,0.686}{\textit{#1}}}%
+\newcommand{\hlopt}[1]{\textcolor[rgb]{0,0,0}{#1}}%
+\newcommand{\hldef}[1]{\textcolor[rgb]{0.345,0.345,0.345}{#1}}%
+\newcommand{\hlkwa}[1]{\textcolor[rgb]{0.161,0.373,0.58}{\textbf{#1}}}%
+\newcommand{\hlkwb}[1]{\textcolor[rgb]{0.69,0.353,0.396}{#1}}%
+\newcommand{\hlkwc}[1]{\textcolor[rgb]{0.333,0.667,0.333}{#1}}%
+\newcommand{\hlkwd}[1]{\textcolor[rgb]{0.737,0.353,0.396}{\textbf{#1}}}%
+\let\hlipl\hlkwb
+
+\usepackage{framed}
+\makeatletter
+\newenvironment{kframe}{%
+ \def\at@end@of@kframe{}%
+ \ifinner\ifhmode%
+  \def\at@end@of@kframe{\end{minipage}}%
+  \begin{minipage}{\columnwidth}%
+ \fi\fi%
+ \def\FrameCommand##1{\hskip\@totalleftmargin \hskip-\fboxsep
+ \colorbox{shadecolor}{##1}\hskip-\fboxsep
+     % There is no \\@totalrightmargin, so:
+     \hskip-\linewidth \hskip-\@totalleftmargin \hskip\columnwidth}%
+ \MakeFramed {\advance\hsize-\width
+   \@totalleftmargin\z@ \linewidth\hsize
+   \@setminipage}}%
+ {\par\unskip\endMakeFramed%
+ \at@end@of@kframe}
+\makeatother
+
+\definecolor{shadecolor}{rgb}{.97, .97, .97}
+\definecolor{messagecolor}{rgb}{0, 0, 0}
+\definecolor{warningcolor}{rgb}{1, 0, 1}
+\definecolor{errorcolor}{rgb}{1, 0, 0}
+\newenvironment{knitrout}{}{} % an empty environment to be redefined in TeX
+
+\usepackage{alltt}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}                       % for mathematical features 
+\usepackage[left=2.5cm,top=3cm,bottom=3cm,right=2.5cm]{geometry}   % text margins
+\usepackage{booktabs}                      % for booktabs in print(xtable)).
+\usepackage{authblk}                       % for footnote style author/affiliation
+\usepackage{amssymb}
+\usepackage{amsthm}
+% LaTeX package for captions customization:
+\usepackage[margin=10pt,font=small,labelfont=bf,format=hang]{caption}
+\usepackage{hyperref}                      % Hyperlinks and \url{}
+\usepackage{float}
+\usepackage{listings}
+\lstset{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  frame=single,
+  columns=fullflexible
+}
+\hypersetup{
+    colorlinks=true, % Enable colored text for links instead of drawing boxes
+    linkcolor=blue,  % Color for internal document links (e.g., sections, equations, figures, tables)
+    citecolor=blue,  % Color for bibliographic citation links (e.g., \cite{})
+    urlcolor=blue    % Color for external web URLs (e.g., \url{})
+}
+\usepackage{bbm}              % for \mathbbm
+\newcommand{\I}{\mathbb{I}}   % shortcut for indicator function
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\begin{document}
+\title{Statistics in Health Sciences - Assignment 3}
+\author{G05: Judit Félez Guerrero (1704833), Lídia Abio Rojo (1705251), Catalina Mascaró Català (1708159), Elia Campos Villaro (1703842)}
+\date{13th December 2026}
+\maketitle
+\thispagestyle{empty} % Hides page number 
+
+
+\newpage
+\pagenumbering{arabic} % Enables Arabic numerals and resets the counter to 1
+
+
+\section{Introduction}
+\label{sec:introduction}
+
+The aim of this assignment is to fit linear regression models with transformed variables
+and interpret the fitted models in the original space of the variables. Data modeling will
+be performed using the R package \texttt{lm}. You will apply the methods in two independent
+data modeling problems, which are introduced in sections \ref{sec:section2} and \ref{sec:section3}, respectively.
+
+\section{Head circumference growth in children}
+\label{sec:section2}
+
+
+
+
+
+In this data analysis problem, our aim is to model and interpret the relationship between
+standards\footnote{A kind of population average.} of head circumference, in girls and boys, and age, from birth to 5 years. You
+will work with data provided by the World Health Organization (WHO).
+
+\subsection{Data}
+\label{sec:sub2.1}
+
+You will work with data on standards for head circumference in girls and boys from
+birth to 5 years, according to data provided by the WHO. The data files of interest
+are \texttt{hfa-girls-0-5-zscores.xlsx} and \texttt{hfa-boys-0-5-zscores.xlsx}, for girls and
+boys, respectively, which can be downloaded from
+\href{https://www.who.int/tools/child-growth-standards/standards/head-circumference-for-age}{https://www.who.int/tools/child-growth-standards/standards/head-circumference-for-age}.
+To download these files, go to section ``Tables'', subsections ``z-scores: girls'' and
+``z-scores: boys'', and then download the Excel files under labels ``Girls table- Head circumference for age: Birth to 5 years (z-scores)'' and ``Boys table- Head circumference for age: Birth to 5 years (z-scores)''. In
+each of the two xlsx files, the variables of interest are the age in months and the mean\footnote{M is a mean value because it represents an average (standard) of the age-specific head circumferences in the population.} head circumference in cm, M. Once you have downloaded the xlsx files:
+
+\begin{enumerate}
+\item Read each of the \texttt{xlsx} files into a \textit{data.frame}. Hint: You can use the \texttt{read\_xlsx()} function in the R package \texttt{readxl}.
+\item Merge the two \textit{data.frames} in a single one, including three columns: age, head circumference for girls and head circumference for boys.
+\item Exclude data at birth (i.e., at month 0).
+\item Relabel the columns of the final \textit{data.frame} properly.
+\end{enumerate}
+
+\textbf{Show here your R code to get your final \textit{data.frame}.}
+
+\begin{knitrout}\footnotesize
+\definecolor{shadecolor}{rgb}{0.969, 0.969, 0.969}\color{fgcolor}\begin{kframe}
+\begin{alltt}
+\hldef{> }\hldef{girls} \hlkwb{<-} \hldef{(}\hlkwd{read_xlsx}\hldef{(}\hlsng{"data/hcfa-girls-0-5-zscores.xlsx"}\hldef{)}\hlopt{$}\hldef{M)}
+\hldef{> }\hldef{boys} \hlkwb{<-} \hldef{(}\hlkwd{read_xlsx}\hldef{(}\hlsng{"data/hcfa-boys-0-5-zscores.xlsx"}\hldef{)}\hlopt{$}\hldef{M)}
+\hldef{> }\hldef{age} \hlkwb{<-} \hldef{(}\hlkwd{read_xlsx}\hldef{(}\hlsng{"data/hcfa-boys-0-5-zscores.xlsx"}\hldef{)}\hlopt{$}\hldef{Month)}
+\hldef{> }\hldef{df} \hlkwb{<-} \hlkwd{data.frame}\hldef{(}\hlkwc{age}\hldef{=age,} \hlkwc{head.girls}\hldef{=girls,} \hlkwc{head.boys}\hldef{=boys)}
+\hldef{> }\hldef{df} \hlkwb{<-} \hldef{df[df}\hlopt{$}\hldef{age}\hlopt{!=}\hlnum{0}\hldef{, ]}
+\hldef{> }\hlkwd{head}\hldef{(df)}
+\end{alltt}
+\begin{verbatim}
+##   age head.girls head.boys
+## 2   1    36.5463   37.2759
+## 3   2    38.2521   39.1285
+## 4   3    39.5328   40.5135
+## 5   4    40.5817   41.6317
+## 6   5    41.4590   42.5576
+## 7   6    42.1995   43.3306
+\end{verbatim}
+\end{kframe}
+\end{knitrout}
+
+\subsection{Data visualization}
+\label{sec:subsec2.2}
+
+In this section, you will graphically explore the relationship between head circumference
+and age. First, you will create and show a figure and then, you will be asked for an
+interpretation.
+
+\subsubsection{Plot design}
+\label{sec:subsubsec2.2.1}
+
+Create a graphical visualization of the data, named Figure 1, as follows:
+
+\begin{enumerate}
+\item Figure 1 must include two plots, one of them on the left and another on the right.
+
+\textbf{Hint:} Use \texttt{par(mfrow = c(1, 2), \ldots)}.
+
+\item Both plots must represent age (in months) in the horizontal axis and head circumference (in cm) in the vertical axis.
+
+\item In each of the two plots, represent girls and boys all together, using different colors and symbols to distinguish sexes. Include a legend in the plot to identify sexes.
+
+\item The plot on the right must represent the age in logarithmic scale but its labels values must be shown in the natural scale (i.e. in months instead of in logarithm of months, which would not make sense). \textbf{Hint:} Use \texttt{plot(log = "x", \ldots)}.
+
+\item For the sake of comparability, both plots must show the same labels values for the vertical axis. For the horizontal axis, left plot must show labels values in arithmetic progression (e.g., 0, 10, 20, 30, \ldots), while right plot must show labels values in geometric progression of ratio 2 (e.g., 1, 2, 4, 8, \ldots). Your code should not depend on data values (e.g., if values of head circumference or age in the data set change, axes labels values should update automatically). \textbf{Hint:} Use, if needed,
+
+\begin{knitrout}\footnotesize
+\definecolor{shadecolor}{rgb}{0.969, 0.969, 0.969}\color{fgcolor}\begin{kframe}
+\begin{alltt}
+\hldef{> }  \hlcom{# you need to fill in "..." with convenient values and/or argument = value}
+\hldef{> }  \hlkwd{plot}\hldef{(...,} \hlkwc{ylim} \hldef{= ...,} \hlkwc{xaxt} \hldef{=} \hlsng{"n"}\hldef{,} \hlkwc{yaxt} \hldef{=} \hlsng{"n"}\hldef{)}
+\hldef{> }  \hlkwd{axis}\hldef{(}\hlnum{1}\hldef{,} \hlkwc{at} \hldef{= ...)}
+\hldef{> }  \hlkwd{axis}\hldef{(}\hlnum{2}\hldef{,} \hlkwc{at} \hldef{= ...)}
+\end{alltt}
+\end{kframe}
+\end{knitrout}
+
+\item Figure 1 must show a single title shared by the two plots, instead of a main for each plot. \textbf{Hint:} Use
+
+\begin{knitrout}\footnotesize
+\definecolor{shadecolor}{rgb}{0.969, 0.969, 0.969}\color{fgcolor}\begin{kframe}
+\begin{alltt}
+\hldef{> }  \hlcom{# you need to fill in "..." with convenient values and/or argument = value}
+\hldef{> }  \hlkwd{par}\hldef{(}\hlkwc{mfrow} \hldef{=} \hlkwd{c}\hldef{(}\hlnum{1}\hldef{,} \hlnum{2}\hldef{),} \hlkwc{oma} \hldef{=} \hlkwd{c}\hldef{(}\hlnum{0}\hldef{,} \hlnum{0}\hldef{, ...,} \hlnum{0}\hldef{))}
+\hldef{> }  \hlkwd{plot}\hldef{(...,} \hlkwc{main} \hldef{=} \hlsng{""}\hldef{)} \hlcom{# left plot}
+\hldef{> }  \hlkwd{plot}\hldef{(...,} \hlkwc{main} \hldef{=} \hlsng{""}\hldef{)} \hlcom{# right plot}
+\hldef{> }  \hlkwd{title}\hldef{(...,} \hlkwc{outer} \hldef{=} \hlnum{TRUE}\hldef{,} \hlkwc{line} \hldef{= ...)}
+\end{alltt}
+\end{kframe}
+\end{knitrout}
+
+\item Figure 1 must include a detailed caption.
+\end{enumerate}
+
+\textbf{Show here your R code to create Figure 1.}
+
+\subsubsection{Interpretation}
+\label{sec:subsubsec2.2.2}
+
+Explain (maximum 60 words) how Figure 1 can help in assuming an appropriate functional
+relationship between head circumference and age.
+
+\subsection{Modeling}
+\label{sec:subsec2.3}
+
+The investigators suspect that head circumference grows with age in a logarithmic fashion.
+Hence, they are interested in fitting the following regression model, separately for girls and
+boys (i.e., two separate models to be fitted):
+
+\begin{equation}
+\mathrm{M} = \beta_0 + \beta_1 \log(\mathrm{Month}) + \epsilon,
+\qquad \epsilon \sim \mathcal{N}(0,\sigma^2),
+\end{equation}
+where $\beta_1$ is the coefficient of interest to be estimated and $\epsilon$ is the usual normally distributed
+error term.
+
+Assuming that M in model equation (1) is measured in cm, what are the units of $\beta_0$, $\beta_1$
+and $\sigma$? Why?
+
+
+\section{Modeling $PM_{10}$ with $SO_2$ in an air pollution data set}
+\label{sec:section3}
+
+\section{Use of artificial intelligence (AI) technologies}
+\label{sec:section4}
+
+\section*{References}
+\label{sec:references}
+
+%\begin{description}
+    % Include your references here
+%\end{description}
+
+\end{document}
