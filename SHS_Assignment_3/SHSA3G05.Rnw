@@ -181,6 +181,12 @@ error term.
 Assuming that M in model equation \eqref{eq:model1} is measured in cm, what are the units of $\beta_0$, $\beta_1$
 and $\sigma$? Why?
 
+\vspace{0.5cm}
+
+By dimensional analysis, all additive terms in regression model \eqref{eq:model1} must share the same physical units as the same physical units as the response variable M, which us measured in cm. Specifically, $\beta_0$ is measured in cm because it is the intercept added directly to the linear predictor to obtain M. Similarly, $\beta_1$ also has units of cm because the logarithmic function takes a dimensionless argument and yields a dimensionless output, meaning $\beta_1$ must carry the units of M for the product $\beta_1 \log(\mathrm{Month})$ to be in cm.
+
+Finally, the error term $\epsilon$ is added directly to the equation and therefore has units of cm, since $\epsilon \sim \mathcal{N}(0, \sigma^2)$, the variance $\sigma^2$ is measured in $\text{cm}^2$, which implies that the standard deviation $\sigma$ is also expressed in cm.
+
 \subsubsection{Model fitting}
 
 \begin{enumerate}
