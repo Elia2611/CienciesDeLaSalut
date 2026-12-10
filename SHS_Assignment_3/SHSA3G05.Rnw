@@ -26,6 +26,7 @@
 }
 \usepackage{bbm}              % for \mathbbm
 \newcommand{\I}{\mathbb{I}}   % shortcut for indicator function
+\newcommand{\R}{\textsf{R}}
 
 
 \begin{document}
@@ -378,6 +379,99 @@ Data can be loaded with
 load("ap.RData")
 summary(ap)
 @
+
+
+\subsection{Data visualization}
+In this section, you will graphically explore the relationship between PM$_{10}$ and SO$_2$ levels, taking into account the season indicator. First, you will create and show a figure and then, you will be asked for an interpretation.
+
+
+\subsubsection{Plot design}
+
+Create a graphical visualization of the data, named Figure 3, as follows:
+
+\begin{enumerate}
+
+  \item Figure 3 must include two plots, one of them on the left and another on the right. \textbf{Hint:} Use \texttt{par(mfrow = c(1, 2), ...)}.
+  
+  \item Both plots must represent SO$_2$ levels (in ppb) in the horizontal axis and PM$_{10}$ levels (in $\mu$g/m$^3$) in the vertical axis.
+  
+  \item In each of the two plots, represent data for the two seasons together, using different colors and symbols to distinguish seasons. Include a legend in the plot to identify seasons.
+  
+  \item The plot on the right must represent both SO$_2$ and PM$_{10}$ levels in logarithmic scale but their labels values must be shown in the natural scale (i.e in ppb and $\mu$g/m$^3$, respectively, instead of in logarithm of ppb and logarithm of $\mu$g/m$^3$, which would not make sense). \textbf{Hint:} Use \texttt{plot(log = "xy", ...)}.
+  
+  \item For the right plot, both horizontal and vertical axes must show labels values in geometric progression of ratio 2 (e.g., 1, 2, 4, 8, ...). Your code should not depend on data values (e.g., if values of PM$_{10}$ or SO$_2$ in the data set change, axes labels values should update automatically). \textbf{Hint:} Use, if needed,
+  
+<<plot_321_5, eval=FALSE>>=
+# you need to fill in "..." with convenient values and/or argument = value
+plot(..., ylim = ..., xaxt = "n", yaxt = "n")
+axis(1, at = ...)
+axis(2, at = ...)
+@
+
+  \item Figure 3 must show a single title shared by the two plots, instead of a \texttt{main} for each plot. \textbf{Hint:} Use
+  
+<<plot_321_6, eval=FALSE>>=
+# you need to fill in "..." with convenient values and/or argument = value
+par(mfrow = c(1, 2), oma = c(0, 0, ..., 0))
+plot(..., main = "", ...) # left plot
+plot(..., main = "", ...) # right plot
+title(..., outer = TRUE, line = ...)
+@
+
+  \item Figure 3 must include a detailed caption.
+\end{enumerate}
+
+\textbf{Show here your \R\ code to create Figure 3.}
+
+
+
+
+\subsubsection{Interpretation}
+Explain (maximum 60 words) how Figure 3 can help in assuming an appropriate functional relationship between PM$_{10}$ and SO$_2$ levels.
+
+
+
+\subsection{Modeling}
+The investigators are interested in fitting the following power law for PM$_{10}$ levels as a function of SO$_2$ levels and season. Specifically, the model to be fitted is
+
+\begin{equation}
+\label{eq:model2}
+P = \gamma_0 S^{\gamma_1} \gamma_2^Z \delta
+\end{equation}
+
+where:
+
+\begin{itemize}
+  \item $P$ is a dimensionless version of PM$_10$ defined as $P = \frac{\text{PM}_{10}}{1\text{$\mu$g/m$^3$}}$ (i.e., $P$ has no units),
+  
+  \item $S$ is a dimensionless version of SO$_2$ defined as $S = \frac{\text{SO}_2}{1\text{ppb}}$ (i.e., $S$ has no units),
+  
+  \item $Z$ is a binary indicator of season defined as $Z = 0$ for summer and $Z = 1$ for winter (i.e., $Z$ has no units),
+  
+  \item $\gamma_0$, $\gamma_1$ and $\gamma_2$ are unknown coefficients to be estimated,
+  
+  \item $\delta$, assumed to follow a LogN$(\mu = 0, \sigma^2)$ distribution, is a multiplicative error term for accounting for the part of the variability of PM$_{10}$ that is not explained by SO$_2$ and season.
+\end{itemize}
+
+\begin{enumerate}
+  \item Prove, showing all your mathematical derivations, that model~\ref{eq:model2} can be rewritten as the following linear regression model:
+
+\begin{equation}
+\label{eq:model3}
+  \text{log}(P) = \beta_0 + \beta_1 \text{log}(S) + \beta_2 Z + \epsilon.
+\end{equation}
+  
+  \item Write $\beta_0, \beta_1, \beta_2$ and $\epsilon$ as a function of $\gamma_0, \gamma_1, \gamma_2$ and $\delta$.
+  
+  \item What are the units of $\beta_0, \beta_1, \beta_2$ and $\epsilon$? Why?
+  
+  \item What are the units of $\gamma_0, \gamma_1, \gamma_2$ and $\delta$? Why?
+  
+  \item What probability distribution follows $\epsilon$? Why?
+  
+
+  
+\end{enumerate}
 
 
 \section{Use of artificial intelligence (AI) technologies}

@@ -56,6 +56,7 @@
 \usepackage{authblk}                       % for footnote style author/affiliation
 \usepackage{amssymb}
 \usepackage{amsthm}
+\usepackage{xurl}
 % LaTeX package for captions customization:
 \usepackage[margin=10pt,font=small,labelfont=bf,format=hang]{caption}
 \usepackage{hyperref}                      % Hyperlinks and \url{}
@@ -75,6 +76,7 @@
 }
 \usepackage{bbm}              % for \mathbbm
 \newcommand{\I}{\mathbb{I}}   % shortcut for indicator function
+\newcommand{\R}{\textsf{R}}
 \IfFileExists{upquote.sty}{\usepackage{upquote}}{}
 \begin{document}
 \title{Statistics in Health Sciences - Assignment 3}
@@ -226,14 +228,14 @@ boys (i.e., two separate models to be fitted):
 where $\beta_1$ is the coefficient of interest to be estimated and $\epsilon$ is the usual normally distributed
 error term.
 
+\vspace{0.5cm}
+
 Assuming that M in model equation \eqref{eq:model1} is measured in cm, what are the units of $\beta_0$, $\beta_1$
 and $\sigma$? Why?
 
 \vspace{0.5cm}
 
-By dimensional analysis, all additive terms in regression model \eqref{eq:model1} must share the same physical units as the same physical units as the response variable M, which us measured in cm. Specifically, $\beta_0$ is measured in cm because it is the intercept added directly to the linear predictor to obtain M. Similarly, $\beta_1$ also has units of cm because the logarithmic function takes a dimensionless argument and yields a dimensionless output, meaning $\beta_1$ must carry the units of M for the product $\beta_1 \log(\mathrm{Month})$ to be in cm.
-
-Finally, the error term $\epsilon$ is added directly to the equation and therefore has units of cm, since $\epsilon \sim \mathcal{N}(0, \sigma^2)$, the variance $\sigma^2$ is measured in $\text{cm}^2$, which implies that the standard deviation $\sigma$ is also expressed in cm.
+By dimensional analysis, all additive terms in regression model \eqref{eq:model1} must share the same physical units as the response variable M, which is measured in cm. Specifically, $\beta_0$ is measured in cm because it is the intercept added directly to the linear predictor to obtain M. Similarly, $\beta_1$ also has units of cm because the logarithmic function cannot take physical units and requires a dimensionless argument (assuming Month is implicitly divided by its unit, $u_{\mathrm{Month}} = 1\text{ month}$ \hyperlink{ref:shs10}{[3]}), yielding a dimensionless output, consequently, $\beta_1$ must carry the units of M for the product $\beta_1 \log(\mathrm{Month})$ to be in cm. Finally, the error term $\epsilon$ is added directly to the equation and therefore has units of cm, since $\epsilon \sim \mathcal{N}(0, \sigma^2)$, the variance $\sigma^2$ is measured in $\mathrm{cm}^2$, which implies that the standard deviation $\sigma$ is also expressed in cm.
 
 \subsubsection{Model fitting}
 
@@ -243,6 +245,87 @@ Finally, the error term $\epsilon$ is added directly to the equation and therefo
     arguments in the \texttt{tlm()} function.
 
     \textbf{Show here your R code.}
+    
+    To fit model \eqref{eq:model1} for each sex using the \texttt{tlm()} function \hyperlink{ref:barrera2015}{[1]}, \hyperlink{ref:tlm2025}{[2]}, the arguments are set as follows:
+    
+    \begin{itemize}
+        \item \texttt{formula}: Specified with the untransformed response variable on the left-hand side and the log-transformed explanatory variable of interest (\texttt{log.age <- log(df\$age)}) as the first term on the right-hand side, yielding \texttt{head.girls $\sim$ log.age} and \texttt{head.boys $\sim$ log.age}.
+        \item \texttt{family = gaussian}: Kept at its default value, as model \eqref{eq:model1} is a linear regression model with a continuous response variable and normally distributed errors ($\epsilon \sim \mathcal{N}(0, \sigma^2)$).
+        \item \texttt{data = df}: Specifies the \textit{data.frame} containing the model variables.
+        \item \texttt{ypow = 1}: Kept at its default value, indicating that no transformation is applied to the response variable in model \eqref{eq:model1}.
+        \item \texttt{xpow = 0}: Indicates that a natural logarithmic transformation has already been applied to the explanatory variable of interest, as required by model \eqref{eq:model1}.
+    \end{itemize}
+
+\begin{knitrout}\footnotesize
+\definecolor{shadecolor}{rgb}{0.969, 0.969, 0.969}\color{fgcolor}\begin{kframe}
+\begin{alltt}
+\hldef{> }\hlcom{# Create the natural log-transformed explanatory variable}
+\hldef{> }\hldef{df}\hlopt{$}\hldef{log.age} \hlkwb{<-} \hlkwd{log}\hldef{(df}\hlopt{$}\hldef{age)}
+\hldef{> }  
+\hldef{> }\hlcom{# Fit linear regression models for girls and boys}
+\hldef{> }\hldef{mod_girls} \hlkwb{<-} \hlkwd{tlm}\hldef{(head.girls} \hlopt{~} \hldef{log.age,} \hlkwc{family} \hldef{= gaussian,} \hlkwc{data} \hldef{= df,} \hlkwc{ypow} \hldef{=} \hlnum{1}\hldef{,} \hlkwc{xpow} \hldef{=} \hlnum{0}\hldef{)}
+\hldef{> }\hldef{mod_boys}  \hlkwb{<-} \hlkwd{tlm}\hldef{(head.boys} \hlopt{~} \hldef{log.age,} \hlkwc{family} \hldef{= gaussian,} \hlkwc{data} \hldef{= df,} \hlkwc{ypow} \hldef{=} \hlnum{1}\hldef{,} \hlkwc{xpow} \hldef{=} \hlnum{0}\hldef{)}
+\hldef{> }
+\hldef{> }\hlcom{# Display the summary of the fitted models in the transformed space}
+\hldef{> }\hlkwd{summary}\hldef{(mod_girls)}
+\end{alltt}
+\begin{verbatim}
+## 
+## Linear regression fitted model in the transformed space
+## -------------------------------------------------------
+## 
+## Transformations:
+##    In the explanatory variable: log 
+## 
+## Call:
+## lm(formula = head.girls ~ log.age, data = df)
+## 
+## Residuals:
+##      Min       1Q   Median       3Q      Max 
+## -0.48074 -0.11399  0.05577  0.11881  0.25756 
+## 
+## Coefficients:
+##             Estimate Std. Error t value Pr(>|t|)    
+## (Intercept) 36.28874    0.07958   456.0   <2e-16 ***
+## log.age      3.39046    0.02435   139.2   <2e-16 ***
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## Residual standard error: 0.1685 on 58 degrees of freedom
+## Multiple R-squared:  0.997,	Adjusted R-squared:  0.997 
+## F-statistic: 1.939e+04 on 1 and 58 DF,  p-value: < 2.2e-16
+\end{verbatim}
+\begin{alltt}
+\hldef{> }\hlkwd{summary}\hldef{(mod_boys)}
+\end{alltt}
+\begin{verbatim}
+## 
+## Linear regression fitted model in the transformed space
+## -------------------------------------------------------
+## 
+## Transformations:
+##    In the explanatory variable: log 
+## 
+## Call:
+## lm(formula = head.boys ~ log.age, data = df)
+## 
+## Residuals:
+##      Min       1Q   Median       3Q      Max 
+## -0.64707 -0.18661  0.03825  0.20289  0.33016 
+## 
+## Coefficients:
+##             Estimate Std. Error t value Pr(>|t|)    
+## (Intercept) 37.46714    0.11696  320.34   <2e-16 ***
+## log.age      3.33036    0.03579   93.06   <2e-16 ***
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## Residual standard error: 0.2476 on 58 degrees of freedom
+## Multiple R-squared:  0.9933,	Adjusted R-squared:  0.9932 
+## F-statistic:  8660 on 1 and 58 DF,  p-value: < 2.2e-16
+\end{verbatim}
+\end{kframe}
+\end{knitrout}
 
     \item Create Figure 2 showing the fitted model in the original
     space of the variables, including the observations. Figure 2
@@ -252,6 +335,74 @@ Finally, the error term $\epsilon$ is added directly to the equation and therefo
     (maximum 100 words).
 
     \textbf{Show here your R code.}
+
+The arguments used to generate the plots in Figure~\ref{fig:plot_model_fitting} are set as follows:
+
+\begin{itemize}
+    \item \texttt{type = "original"}: Kept at its default value in \texttt{plot.tlm()} so that the horizontal axis displays age in its natural scale (months), plotting the fitted logarithmic curve in the original space of the variables.
+    \item \texttt{observed = TRUE}: Enabled (overriding the default \texttt{FALSE}) to display the observed WHO standard values alongside the fitted curve.
+    \item \texttt{xname} and \texttt{yname}: Used to label the horizontal and vertical axes with their respective physical units.
+    \item \texttt{par(mfrow = c(1, 2), oma = c(0, 0, 2, 0))}: Arranges both plots side by side (girls on the left, boys on the right) and reserves an outer top margin for the shared title via \texttt{title(..., outer = TRUE)}.
+\end{itemize}
+    
+\begin{knitrout}\footnotesize
+\definecolor{shadecolor}{rgb}{0.969, 0.969, 0.969}\color{fgcolor}\begin{kframe}
+\begin{alltt}
+\hldef{> }\hlcom{# Configure a 1x2 layout and reserve top outer margin for the shared title}
+\hldef{> }\hlkwd{par}\hldef{(}\hlkwc{mfrow} \hldef{=} \hlkwd{c}\hldef{(}\hlnum{1}\hldef{,} \hlnum{2}\hldef{),} \hlkwc{oma} \hldef{=} \hlkwd{c}\hldef{(}\hlnum{0}\hldef{,} \hlnum{0}\hldef{,} \hlnum{2}\hldef{,} \hlnum{0}\hldef{))}
+\hldef{> }
+\hldef{> }\hlcom{# Left plot: Girls' fitted model and observed data in the original space}
+\hldef{> }\hlkwd{plot}\hldef{(mod_girls,} \hlkwc{type} \hldef{=} \hlsng{"original"}\hldef{,} \hlkwc{observed} \hldef{=} \hlnum{TRUE}\hldef{,} \hlkwc{level} \hldef{=} \hlnum{0.95}\hldef{,}
+\hldef{+ }     \hlkwc{xname} \hldef{=} \hlsng{"Age (months)"}\hldef{,} \hlkwc{yname} \hldef{=} \hlsng{"head circumference (cm)"}\hldef{,}
+\hldef{+ }     \hlkwc{main} \hldef{=} \hlsng{"Girls"}\hldef{,} \hlkwc{pch} \hldef{=} \hlnum{16}\hldef{)}
+\hldef{> }
+\hldef{> }\hlcom{# Right plot: Boys' fitted model and observed data in the original space}
+\hldef{> }\hlkwd{plot}\hldef{(mod_boys,} \hlkwc{type} \hldef{=} \hlsng{"original"}\hldef{,} \hlkwc{observed} \hldef{=} \hlnum{TRUE}\hldef{,} \hlkwc{level} \hldef{=} \hlnum{0.95}\hldef{,}
+\hldef{+ }     \hlkwc{xname} \hldef{=} \hlsng{"Age (months)"}\hldef{,} \hlkwc{yname} \hldef{=} \hlsng{"head circumference (cm)"}\hldef{,}
+\hldef{+ }     \hlkwc{main} \hldef{=} \hlsng{"Boys"}\hldef{,} \hlkwc{pch} \hldef{=} \hlnum{16}\hldef{)}
+\hldef{> }
+\hldef{> }\hlcom{# Add a single overarching title across both panels}
+\hldef{> }\hlkwd{title}\hldef{(}\hlsng{"Fitted Head Circumference Growth Models (1 to 60 months)"}\hldef{,} \hlkwc{outer} \hldef{=} \hlnum{TRUE}\hldef{)}
+\end{alltt}
+\end{kframe}\begin{figure}[H]
+\includegraphics[width=\maxwidth]{figure/plot_model_fitting-1} \caption[Fitted logarithmic regression models of mean head circumference (in cm) as a function of age (in months) from 1 to 60 months, plotted in the original space of the variables for girls (left) and boys (right)]{Fitted logarithmic regression models of mean head circumference (in cm) as a function of age (in months) from 1 to 60 months, plotted in the original space of the variables for girls (left) and boys (right). Dots represent the WHO standard observations, solid lines show the fitted mean curves, and dashed lines indicate the 95\% confidence intervals.}\label{fig:plot_model_fitting}
+\end{figure}
+
+\end{knitrout}
+
+\begin{knitrout}\footnotesize
+\definecolor{shadecolor}{rgb}{0.969, 0.969, 0.969}\color{fgcolor}\begin{kframe}
+\begin{alltt}
+\hldef{> }\hlcom{# Extract age range and formatted min/max head circumference values for both sexes}
+\hldef{> }\hldef{max_age}   \hlkwb{<-} \hlkwd{max}\hldef{(df}\hlopt{$}\hldef{age)}
+\hldef{> }\hldef{min_girls} \hlkwb{<-} \hlkwd{sprintf}\hldef{(}\hlsng{"%.1f"}\hldef{,} \hlkwd{min}\hldef{(df}\hlopt{$}\hldef{head.girls))}
+\hldef{> }\hldef{max_girls} \hlkwb{<-} \hlkwd{sprintf}\hldef{(}\hlsng{"%.1f"}\hldef{,} \hlkwd{max}\hldef{(df}\hlopt{$}\hldef{head.girls))}
+\hldef{> }\hldef{min_boys}  \hlkwb{<-} \hlkwd{sprintf}\hldef{(}\hlsng{"%.1f"}\hldef{,} \hlkwd{min}\hldef{(df}\hlopt{$}\hldef{head.boys))}
+\hldef{> }\hldef{max_boys}  \hlkwb{<-} \hlkwd{sprintf}\hldef{(}\hlsng{"%.1f"}\hldef{,} \hlkwd{max}\hldef{(df}\hlopt{$}\hldef{head.boys))}
+\hldef{> }
+\hldef{> }\hlcom{# Compute mean sex difference and dynamically determine the comparison descriptor}
+\hldef{> }\hldef{raw_diff}  \hlkwb{<-} \hlkwd{mean}\hldef{(df}\hlopt{$}\hldef{head.boys} \hlopt{-} \hldef{df}\hlopt{$}\hldef{head.girls)}
+\hldef{> }\hldef{diff_mean} \hlkwb{<-} \hlkwd{sprintf}\hldef{(}\hlsng{"%.2f"}\hldef{,} \hlkwd{abs}\hldef{(raw_diff))}
+\hldef{> }\hldef{sex_comp}  \hlkwb{<-} \hlkwd{ifelse}\hldef{(raw_diff} \hlopt{>=} \hlnum{0}\hldef{,} \hlsng{"higher"}\hldef{,} \hlsng{"lower"}\hldef{)}
+\hldef{> }
+\hldef{> }\hlcom{# Determine growth trend direction based on the estimated slope sign}
+\hldef{> }\hldef{slope_dir} \hlkwb{<-} \hlkwd{ifelse}\hldef{(}\hlkwd{coef}\hldef{(mod_boys}\hlopt{$}\hldef{model)[}\hlnum{2}\hldef{]} \hlopt{>} \hlnum{0}\hldef{,} \hlsng{"increase"}\hldef{,} \hlsng{"decrease"}\hldef{)}
+\hldef{> }
+\hldef{> }\hlcom{# Evaluate mean residuals in mid-range and upper-range ages to detect systematic deviations}
+\hldef{> }\hldef{mid_idx}   \hlkwb{<-} \hlkwd{which}\hldef{(df}\hlopt{$}\hldef{age} \hlopt{>} \hlkwd{quantile}\hldef{(df}\hlopt{$}\hldef{age,} \hlnum{0.1}\hldef{)} \hlopt{&} \hldef{df}\hlopt{$}\hldef{age} \hlopt{<} \hlkwd{quantile}\hldef{(df}\hlopt{$}\hldef{age,} \hlnum{0.6}\hldef{))}
+\hldef{> }\hldef{end_idx}   \hlkwb{<-} \hlkwd{which}\hldef{(df}\hlopt{$}\hldef{age} \hlopt{>} \hlkwd{quantile}\hldef{(df}\hlopt{$}\hldef{age,} \hlnum{0.85}\hldef{))}
+\hldef{> }\hldef{mid_res}   \hlkwb{<-} \hlkwd{mean}\hldef{(}\hlkwd{residuals}\hldef{(mod_boys}\hlopt{$}\hldef{model)[mid_idx])}
+\hldef{> }\hldef{end_res}   \hlkwb{<-} \hlkwd{mean}\hldef{(}\hlkwd{residuals}\hldef{(mod_boys}\hlopt{$}\hldef{model)[end_idx])}
+\hldef{> }
+\hldef{> }\hlcom{# Assign dynamic descriptors for model fit behavior}
+\hldef{> }\hldef{fit_mid} \hlkwb{<-} \hlkwd{ifelse}\hldef{(mid_res} \hlopt{>} \hlnum{0}\hldef{,} \hlsng{"underestimating"}\hldef{,} \hlsng{"overestimating"}\hldef{)}
+\hldef{> }\hldef{fit_end} \hlkwb{<-} \hlkwd{ifelse}\hldef{(end_res} \hlopt{>} \hlnum{0}\hldef{,} \hlsng{"underestimating"}\hldef{,} \hlsng{"overestimating"}\hldef{)}
+\end{alltt}
+\end{kframe}
+\end{knitrout}
+
+Figure~\ref{fig:plot_model_fitting} suggests a rapid increase in mean head circumference during the early months, followed by a progressive deceleration toward 60 months. Based on the fitted curves, boys appear to have higher values than girls across the observed age range (changing from 37.3 to 50.7~cm versus 36.5 to 49.9~cm, an average difference of 0.99~cm). Overall, the logarithmic models seem to capture the growth trend well with narrow 95\% confidence intervals, although minor systematic deviations are observed, slightly underestimating the data in early-to-mid infancy and overestimating them at older ages.
+
 \end{enumerate}
 
 \subsection{Results}
@@ -265,6 +416,76 @@ percent changes properly. Indicate units and measures
 understood by an investigator without advanced training in
 statistics.
 
+To quantify the relationship in the natural scale of the variables using the \texttt{effect()} function from the \texttt{tlm} package \hyperlink{ref:tlm2025}{[2]}, the arguments are set as follows:
+\begin{itemize}
+    \item \texttt{object}: Set to \texttt{mod\_girls} and \texttt{mod\_boys}, respectively.
+    \item \texttt{q = 2} (equivalent to a 100\% relative increase, i.e., doubling age): Because age is log-transformed (\texttt{xpow = 0}), any multiplicative change of factor $q$ in age yields a constant additive change in mean head circumference regardless of the baseline age.
+    \item \texttt{level = 0.95}: Kept at its default value to compute 95\% confidence intervals.
+\end{itemize}
+
+\begin{knitrout}\footnotesize
+\definecolor{shadecolor}{rgb}{0.969, 0.969, 0.969}\color{fgcolor}\begin{kframe}
+\begin{alltt}
+\hldef{> }\hldef{eff_girls} \hlkwb{<-} \hlkwd{effect}\hldef{(mod_girls,} \hlkwc{q} \hldef{=} \hlnum{2}\hldef{,} \hlkwc{level} \hldef{=} \hlnum{0.95}\hldef{)}
+\end{alltt}
+\begin{verbatim}
+## 
+## Computing effects...
+\end{verbatim}
+\begin{alltt}
+\hldef{> }\hldef{eff_boys}  \hlkwb{<-} \hlkwd{effect}\hldef{(mod_boys,}  \hlkwc{q} \hldef{=} \hlnum{2}\hldef{,} \hlkwc{level} \hldef{=} \hlnum{0.95}\hldef{)}
+\end{alltt}
+\begin{verbatim}
+## 
+## Computing effects...
+\end{verbatim}
+\begin{alltt}
+\hldef{> }\hldef{eff_girls}
+\end{alltt}
+\begin{verbatim}
+## 
+## Adjusted additive change in the mean of the response variable for an
+## 'r' = 100% change in the explanatory variable:
+## 
+##     r Estimate lower95% upper95%
+## 1 100 2.350089 2.316304 2.383875
+## 
+## For further information on interpreting the effect use effectInfo().
+\end{verbatim}
+\begin{alltt}
+\hldef{> }\hldef{eff_boys}
+\end{alltt}
+\begin{verbatim}
+## 
+## Adjusted additive change in the mean of the response variable for an
+## 'r' = 100% change in the explanatory variable:
+## 
+##     r Estimate lower95% upper95%
+## 1 100 2.308427 2.258773  2.35808
+## 
+## For further information on interpreting the effect use effectInfo().
+\end{verbatim}
+\begin{alltt}
+\hldef{> }\hldef{vals_g} \hlkwb{<-} \hlkwd{as.numeric}\hldef{(eff_girls}\hlopt{$}\hldef{effect[}\hlnum{1}\hldef{,} \hlkwd{c}\hldef{(}\hlsng{"Estimate"}\hldef{,} \hlsng{"lower95%"}\hldef{,} \hlsng{"upper95%"}\hldef{)])}
+\hldef{> }\hldef{vals_b} \hlkwb{<-} \hlkwd{as.numeric}\hldef{(eff_boys}\hlopt{$}\hldef{effect[}\hlnum{1}\hldef{,} \hlkwd{c}\hldef{(}\hlsng{"Estimate"}\hldef{,} \hlsng{"lower95%"}\hldef{,} \hlsng{"upper95%"}\hldef{)])}
+\hldef{> }
+\hldef{> }\hldef{est_g} \hlkwb{<-} \hlkwd{sprintf}\hldef{(}\hlsng{"%.2f"}\hldef{,} \hlkwd{abs}\hldef{(vals_g[}\hlnum{1}\hldef{]))}
+\hldef{> }\hldef{lci_g} \hlkwb{<-} \hlkwd{sprintf}\hldef{(}\hlsng{"%.2f"}\hldef{, vals_g[}\hlnum{2}\hldef{])}
+\hldef{> }\hldef{uci_g} \hlkwb{<-} \hlkwd{sprintf}\hldef{(}\hlsng{"%.2f"}\hldef{, vals_g[}\hlnum{3}\hldef{])}
+\hldef{> }
+\hldef{> }\hldef{est_b} \hlkwb{<-} \hlkwd{sprintf}\hldef{(}\hlsng{"%.2f"}\hldef{,} \hlkwd{abs}\hldef{(vals_b[}\hlnum{1}\hldef{]))}
+\hldef{> }\hldef{lci_b} \hlkwb{<-} \hlkwd{sprintf}\hldef{(}\hlsng{"%.2f"}\hldef{, vals_b[}\hlnum{2}\hldef{])}
+\hldef{> }\hldef{uci_b} \hlkwb{<-} \hlkwd{sprintf}\hldef{(}\hlsng{"%.2f"}\hldef{, vals_b[}\hlnum{3}\hldef{])}
+\hldef{> }
+\hldef{> }\hldef{dir_24}  \hlkwb{<-} \hlkwd{ifelse}\hldef{(vals_g[}\hlnum{1}\hldef{]} \hlopt{>=} \hlnum{0}\hldef{,} \hlsng{"increase"}\hldef{,} \hlsng{"decrease"}\hldef{)}
+\hldef{> }\hldef{comp_24} \hlkwb{<-} \hlkwd{ifelse}\hldef{(}\hlkwd{abs}\hldef{(vals_g[}\hlnum{1}\hldef{])} \hlopt{>=} \hlkwd{abs}\hldef{(vals_b[}\hlnum{1}\hldef{]),} \hlsng{"larger"}\hldef{,} \hlsng{"smaller"}\hldef{)}
+\hldef{> }\hldef{min_age} \hlkwb{<-} \hlkwd{min}\hldef{(df}\hlopt{$}\hldef{age)}
+\hldef{> }\hldef{max_age} \hlkwb{<-} \hlkwd{max}\hldef{(df}\hlopt{$}\hldef{age)}
+\end{alltt}
+\end{kframe}
+\end{knitrout}
+
+Between 1 and 60 months of age, doubling a child's age (a 100\% relative increase) appears to be associated with a constant additive increase in mean head circumference. Under the fitted models, each two-fold increase in age is associated with an estimated mean increase of 2.35~cm (95\% CI: 2.32 to 2.38~cm) in girls, and 2.31~cm (95\% CI: 2.26 to 2.36~cm) in boys. These results suggest that cranial growth slows down proportionally with age, with girls showing a slightly larger estimated gain per doubling of age than boys.
 
 \section{Modeling \texorpdfstring{PM$_{10}$}{PM10} with \texorpdfstring{SO$_2$}{SO2} in an air pollution data set}
 \label{sec:section3}
@@ -334,11 +555,123 @@ Data can be loaded with
 \end{knitrout}
 
 
+\subsection{Data visualization}
+In this section, you will graphically explore the relationship between PM$_{10}$ and SO$_2$ levels, taking into account the season indicator. First, you will create and show a figure and then, you will be asked for an interpretation.
+
+
+\subsubsection{Plot design}
+
+Create a graphical visualization of the data, named Figure 3, as follows:
+
+\begin{enumerate}
+
+  \item Figure 3 must include two plots, one of them on the left and another on the right. \textbf{Hint:} Use \texttt{par(mfrow = c(1, 2), ...)}.
+  
+  \item Both plots must represent SO$_2$ levels (in ppb) in the horizontal axis and PM$_{10}$ levels (in $\mu$g/m$^3$) in the vertical axis.
+  
+  \item In each of the two plots, represent data for the two seasons together, using different colors and symbols to distinguish seasons. Include a legend in the plot to identify seasons.
+  
+  \item The plot on the right must represent both SO$_2$ and PM$_{10}$ levels in logarithmic scale but their labels values must be shown in the natural scale (i.e in ppb and $\mu$g/m$^3$, respectively, instead of in logarithm of ppb and logarithm of $\mu$g/m$^3$, which would not make sense). \textbf{Hint:} Use \texttt{plot(log = "xy", ...)}.
+  
+  \item For the right plot, both horizontal and vertical axes must show labels values in geometric progression of ratio 2 (e.g., 1, 2, 4, 8, ...). Your code should not depend on data values (e.g., if values of PM$_{10}$ or SO$_2$ in the data set change, axes labels values should update automatically). \textbf{Hint:} Use, if needed,
+  
+\begin{knitrout}\footnotesize
+\definecolor{shadecolor}{rgb}{0.969, 0.969, 0.969}\color{fgcolor}\begin{kframe}
+\begin{alltt}
+\hldef{> }\hlcom{# you need to fill in "..." with convenient values and/or argument = value}
+\hldef{> }\hlkwd{plot}\hldef{(...,} \hlkwc{ylim} \hldef{= ...,} \hlkwc{xaxt} \hldef{=} \hlsng{"n"}\hldef{,} \hlkwc{yaxt} \hldef{=} \hlsng{"n"}\hldef{)}
+\hldef{> }\hlkwd{axis}\hldef{(}\hlnum{1}\hldef{,} \hlkwc{at} \hldef{= ...)}
+\hldef{> }\hlkwd{axis}\hldef{(}\hlnum{2}\hldef{,} \hlkwc{at} \hldef{= ...)}
+\end{alltt}
+\end{kframe}
+\end{knitrout}
+
+  \item Figure 3 must show a single title shared by the two plots, instead of a \texttt{main} for each plot. \textbf{Hint:} Use
+  
+\begin{knitrout}\footnotesize
+\definecolor{shadecolor}{rgb}{0.969, 0.969, 0.969}\color{fgcolor}\begin{kframe}
+\begin{alltt}
+\hldef{> }\hlcom{# you need to fill in "..." with convenient values and/or argument = value}
+\hldef{> }\hlkwd{par}\hldef{(}\hlkwc{mfrow} \hldef{=} \hlkwd{c}\hldef{(}\hlnum{1}\hldef{,} \hlnum{2}\hldef{),} \hlkwc{oma} \hldef{=} \hlkwd{c}\hldef{(}\hlnum{0}\hldef{,} \hlnum{0}\hldef{, ...,} \hlnum{0}\hldef{))}
+\hldef{> }\hlkwd{plot}\hldef{(...,} \hlkwc{main} \hldef{=} \hlsng{""}\hldef{, ...)} \hlcom{# left plot}
+\hldef{> }\hlkwd{plot}\hldef{(...,} \hlkwc{main} \hldef{=} \hlsng{""}\hldef{, ...)} \hlcom{# right plot}
+\hldef{> }\hlkwd{title}\hldef{(...,} \hlkwc{outer} \hldef{=} \hlnum{TRUE}\hldef{,} \hlkwc{line} \hldef{= ...)}
+\end{alltt}
+\end{kframe}
+\end{knitrout}
+
+  \item Figure 3 must include a detailed caption.
+\end{enumerate}
+
+\textbf{Show here your \R\ code to create Figure 3.}
+
+
+
+
+\subsubsection{Interpretation}
+Explain (maximum 60 words) how Figure 3 can help in assuming an appropriate functional relationship between PM$_{10}$ and SO$_2$ levels.
+
+
+
+\subsection{Modeling}
+The investigators are interested in fitting the following power law for PM$_{10}$ levels as a function of SO$_2$ levels and season. Specifically, the model to be fitted is
+
+\begin{equation}
+\label{eq:model2}
+P = \gamma_0 S^{\gamma_1} \gamma_2^Z \delta
+\end{equation}
+
+where:
+
+\begin{itemize}
+  \item $P$ is a dimensionless version of PM$_10$ defined as $P = \frac{\text{PM}_{10}}{1\text{$\mu$g/m$^3$}}$ (i.e., $P$ has no units),
+  
+  \item $S$ is a dimensionless version of SO$_2$ defined as $S = \frac{\text{SO}_2}{1\text{ppb}}$ (i.e., $S$ has no units),
+  
+  \item $Z$ is a binary indicator of season defined as $Z = 0$ for summer and $Z = 1$ for winter (i.e., $Z$ has no units),
+  
+  \item $\gamma_0$, $\gamma_1$ and $\gamma_2$ are unknown coefficients to be estimated,
+  
+  \item $\delta$, assumed to follow a LogN$(\mu = 0, \sigma^2)$ distribution, is a multiplicative error term for accounting for the part of the variability of PM$_{10}$ that is not explained by SO$_2$ and season.
+\end{itemize}
+
+\begin{enumerate}
+  \item Prove, showing all your mathematical derivations, that model~\ref{eq:model2} can be rewritten as the following linear regression model:
+
+\begin{equation}
+\label{eq:model3}
+  \text{log}(P) = \beta_0 + \beta_1 \text{log}(S) + \beta_2 Z + \epsilon.
+\end{equation}
+  
+  \item Write $\beta_0, \beta_1, \beta_2$ and $\epsilon$ as a function of $\gamma_0, \gamma_1, \gamma_2$ and $\delta$.
+  
+  \item What are the units of $\beta_0, \beta_1, \beta_2$ and $\epsilon$? Why?
+  
+  \item What are the units of $\gamma_0, \gamma_1, \gamma_2$ and $\delta$? Why?
+  
+  \item What probability distribution follows $\epsilon$? Why?
+  
+
+  
+\end{enumerate}
+
+
 \section{Use of artificial intelligence (AI) technologies}
 \label{sec:section4}
 
 \section*{References}
 \label{sec:references}
+
+\begin{description}
+    \item[{\hypertarget{ref:barrera2015}{[1]}}]
+    Barrera-Gómez J, Basagaña X. Models with transformed variables: interpretation and software. Epidemiology. 2015;26(2):e16--17. Available from: \url{https://doi.org/10.1097/EDE.0000000000000247}.
+
+    \item[{\hypertarget{ref:tlm2025}{[2]}}]
+    Barrera-Gómez J, Basagaña X. Using the R package \texttt{tlm} to fit, visualize and interpret linear, logistic and Poisson regression models with transformed variables (tlm version 0.2.0). R package vignette; 2025. Available from: \url{https://cran.r-project.org/web/packages/tlm/vignettes/tlm.pdf}.
+
+    \item[{\hypertarget{ref:shs10}{[3]}}]
+    Barrera J. 10. Example of methods: Regression models with transformed variables. Interpretation and software. Lecture slides, Statistics in Health Sciences, BSc Degree in Applied Statistics, Universitat Autònoma de Barcelona (UAB); 2026/2027.
+\end{description}
 
 %\begin{description}
     % Include your references here
