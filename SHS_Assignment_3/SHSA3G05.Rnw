@@ -6,6 +6,7 @@
 \usepackage{authblk}                       % for footnote style author/affiliation
 \usepackage{amssymb}
 \usepackage{amsthm}
+\usepackage{xurl}
 % LaTeX package for captions customization:
 \usepackage[margin=10pt,font=small,labelfont=bf,format=hang]{caption}
 \usepackage{hyperref}                      % Hyperlinks and \url{}
@@ -57,6 +58,7 @@ library(xtable)     # to create nice LaTeX tables
 library(epitools)
 # install.packages("readxl")
 library(readxl)
+library(tlm)
 @
 
 <<setting, include=FALSE, purl=FALSE>>=
@@ -178,14 +180,14 @@ boys (i.e., two separate models to be fitted):
 where $\beta_1$ is the coefficient of interest to be estimated and $\epsilon$ is the usual normally distributed
 error term.
 
+\vspace{0.5cm}
+
 Assuming that M in model equation \eqref{eq:model1} is measured in cm, what are the units of $\beta_0$, $\beta_1$
 and $\sigma$? Why?
 
 \vspace{0.5cm}
 
-By dimensional analysis, all additive terms in regression model \eqref{eq:model1} must share the same physical units as the same physical units as the response variable M, which us measured in cm. Specifically, $\beta_0$ is measured in cm because it is the intercept added directly to the linear predictor to obtain M. Similarly, $\beta_1$ also has units of cm because the logarithmic function takes a dimensionless argument and yields a dimensionless output, meaning $\beta_1$ must carry the units of M for the product $\beta_1 \log(\mathrm{Month})$ to be in cm.
-
-Finally, the error term $\epsilon$ is added directly to the equation and therefore has units of cm, since $\epsilon \sim \mathcal{N}(0, \sigma^2)$, the variance $\sigma^2$ is measured in $\text{cm}^2$, which implies that the standard deviation $\sigma$ is also expressed in cm.
+By dimensional analysis, all additive terms in regression model \eqref{eq:model1} must share the same physical units as the response variable M, which is measured in cm. Specifically, $\beta_0$ is measured in cm because it is the intercept added directly to the linear predictor to obtain M. Similarly, $\beta_1$ also has units of cm because the logarithmic function cannot take physical units and requires a dimensionless argument (assuming Month is implicitly divided by its unit, $u_{\mathrm{Month}} = 1\text{ month}$ \hyperlink{ref:shs10}{[3]}), yielding a dimensionless output, consequently, $\beta_1$ must carry the units of M for the product $\beta_1 \log(\mathrm{Month})$ to be in cm. Finally, the error term $\epsilon$ is added directly to the equation and therefore has units of cm, since $\epsilon \sim \mathcal{N}(0, \sigma^2)$, the variance $\sigma^2$ is measured in $\mathrm{cm}^2$, which implies that the standard deviation $\sigma$ is also expressed in cm.
 
 \subsubsection{Model fitting}
 
@@ -195,6 +197,29 @@ Finally, the error term $\epsilon$ is added directly to the equation and therefo
     arguments in the \texttt{tlm()} function.
 
     \textbf{Show here your R code.}
+    
+    To fit model \eqref{eq:model1} for each sex using the \texttt{tlm()} function \hyperlink{ref:barrera2015}{[1]}, \hyperlink{ref:tlm2025}{[2]}, the arguments are set as follows:
+    
+    \begin{itemize}
+        \item \texttt{formula}: Specified with the untransformed response variable on the left-hand side and the log-transformed explanatory variable of interest (\texttt{log.age <- log(df\$age)}) as the first term on the right-hand side, yielding \texttt{head.girls $\sim$ log.age} and \texttt{head.boys $\sim$ log.age}.
+        \item \texttt{family = gaussian}: Kept at its default value, as model \eqref{eq:model1} is a linear regression model with a continuous response variable and normally distributed errors ($\epsilon \sim \mathcal{N}(0, \sigma^2)$).
+        \item \texttt{data = df}: Specifies the \textit{data.frame} containing the model variables.
+        \item \texttt{ypow = 1}: Kept at its default value, indicating that no transformation is applied to the response variable in model \eqref{eq:model1}.
+        \item \texttt{xpow = 0}: Indicates that a natural logarithmic transformation has already been applied to the explanatory variable of interest, as required by model \eqref{eq:model1}.
+    \end{itemize}
+
+<<model_fitting>>=
+# Create the natural log-transformed explanatory variable
+df$log.age <- log(df$age)
+  
+# Fit linear regression models for girls and boys
+mod_girls <- tlm(head.girls ~ log.age, family = gaussian, data = df, ypow = 1, xpow = 0)
+mod_boys  <- tlm(head.boys ~ log.age, family = gaussian, data = df, ypow = 1, xpow = 0)
+
+# Display the summary of the fitted models in the transformed space
+summary(mod_girls)
+summary(mod_boys)
+@
 
     \item Create Figure 2 showing the fitted model in the original
     space of the variables, including the observations. Figure 2
@@ -204,6 +229,64 @@ Finally, the error term $\epsilon$ is added directly to the equation and therefo
     (maximum 100 words).
 
     \textbf{Show here your R code.}
+
+The arguments used to generate the plots in Figure~\ref{fig:plot_model_fitting} are set as follows:
+
+\begin{itemize}
+    \item \texttt{type = "original"}: Kept at its default value in \texttt{plot.tlm()} so that the horizontal axis displays age in its natural scale (months), plotting the fitted logarithmic curve in the original space of the variables.
+    \item \texttt{observed = TRUE}: Enabled (overriding the default \texttt{FALSE}) to display the observed WHO standard values alongside the fitted curve.
+    \item \texttt{xname} and \texttt{yname}: Used to label the horizontal and vertical axes with their respective physical units.
+    \item \texttt{par(mfrow = c(1, 2), oma = c(0, 0, 2, 0))}: Arranges both plots side by side (girls on the left, boys on the right) and reserves an outer top margin for the shared title via \texttt{title(..., outer = TRUE)}.
+\end{itemize}
+    
+<<plot_model_fitting, fig.width=9, fig.height=4.5, fig.pos="H", fig.cap="Fitted logarithmic regression models of mean head circumference (in cm) as a function of age (in months) from 1 to 60 months, plotted in the original space of the variables for girls (left) and boys (right). Dots represent the WHO standard observations, solid lines show the fitted mean curves, and dashed lines indicate the 95\\% confidence intervals.">>=
+
+# Configure a 1x2 layout and reserve top outer margin for the shared title
+par(mfrow = c(1, 2), oma = c(0, 0, 2, 0))
+
+# Left plot: Girls' fitted model and observed data in the original space
+plot(mod_girls, type = "original", observed = TRUE, level = 0.95,
+     xname = "Age (months)", yname = "head circumference (cm)", 
+     main = "Girls", pch = 16)
+
+# Right plot: Boys' fitted model and observed data in the original space
+plot(mod_boys, type = "original", observed = TRUE, level = 0.95,
+     xname = "Age (months)", yname = "head circumference (cm)", 
+     main = "Boys", pch = 16)
+
+# Add a single overarching title across both panels
+title("Fitted Head Circumference Growth Models (1 to 60 months)", outer = TRUE)
+@
+
+<<stats_fig2>>=
+# Extract age range and formatted min/max head circumference values for both sexes
+max_age   <- max(df$age)
+min_girls <- sprintf("%.1f", min(df$head.girls))
+max_girls <- sprintf("%.1f", max(df$head.girls))
+min_boys  <- sprintf("%.1f", min(df$head.boys))
+max_boys  <- sprintf("%.1f", max(df$head.boys))
+
+# Compute mean sex difference and dynamically determine the comparison descriptor
+raw_diff  <- mean(df$head.boys - df$head.girls)
+diff_mean <- sprintf("%.2f", abs(raw_diff))
+sex_comp  <- ifelse(raw_diff >= 0, "higher", "lower")
+
+# Determine growth trend direction based on the estimated slope sign
+slope_dir <- ifelse(coef(mod_boys$model)[2] > 0, "increase", "decrease")
+
+# Evaluate mean residuals in mid-range and upper-range ages to detect systematic deviations
+mid_idx   <- which(df$age > quantile(df$age, 0.1) & df$age < quantile(df$age, 0.6))
+end_idx   <- which(df$age > quantile(df$age, 0.85))
+mid_res   <- mean(residuals(mod_boys$model)[mid_idx])
+end_res   <- mean(residuals(mod_boys$model)[end_idx])
+
+# Assign dynamic descriptors for model fit behavior
+fit_mid <- ifelse(mid_res > 0, "underestimating", "overestimating")
+fit_end <- ifelse(end_res > 0, "underestimating", "overestimating")
+@
+
+Figure~\ref{fig:plot_model_fitting} suggests a rapid \Sexpr{slope_dir} in mean head circumference during the early months, followed by a progressive deceleration toward \Sexpr{max_age} months. Based on the fitted curves, boys appear to have \Sexpr{sex_comp} values than girls across the observed age range (changing from \Sexpr{min_boys} to \Sexpr{max_boys}~cm versus \Sexpr{min_girls} to \Sexpr{max_girls}~cm, an average difference of \Sexpr{diff_mean}~cm). Overall, the logarithmic models seem to capture the growth trend well with narrow 95\% confidence intervals, although minor systematic deviations are observed, slightly \Sexpr{fit_mid} the data in early-to-mid infancy and \Sexpr{fit_end} them at older ages.
+
 \end{enumerate}
 
 \subsection{Results}
@@ -217,6 +300,37 @@ percent changes properly. Indicate units and measures
 understood by an investigator without advanced training in
 statistics.
 
+To quantify the relationship in the natural scale of the variables using the \texttt{effect()} function from the \texttt{tlm} package \hyperlink{ref:tlm2025}{[2]}, the arguments are set as follows:
+\begin{itemize}
+    \item \texttt{object}: Set to \texttt{mod\_girls} and \texttt{mod\_boys}, respectively.
+    \item \texttt{q = 2} (equivalent to a 100\% relative increase, i.e., doubling age): Because age is log-transformed (\texttt{xpow = 0}), any multiplicative change of factor $q$ in age yields a constant additive change in mean head circumference regardless of the baseline age.
+    \item \texttt{level = 0.95}: Kept at its default value to compute 95\% confidence intervals.
+\end{itemize}
+
+<<results_2_4>>=
+eff_girls <- effect(mod_girls, q = 2, level = 0.95)
+eff_boys  <- effect(mod_boys,  q = 2, level = 0.95)
+eff_girls
+eff_boys
+
+vals_g <- as.numeric(eff_girls$effect[1, c("Estimate", "lower95%", "upper95%")])
+vals_b <- as.numeric(eff_boys$effect[1, c("Estimate", "lower95%", "upper95%")])
+
+est_g <- sprintf("%.2f", abs(vals_g[1]))
+lci_g <- sprintf("%.2f", vals_g[2])
+uci_g <- sprintf("%.2f", vals_g[3])
+
+est_b <- sprintf("%.2f", abs(vals_b[1]))
+lci_b <- sprintf("%.2f", vals_b[2])
+uci_b <- sprintf("%.2f", vals_b[3])
+
+dir_24  <- ifelse(vals_g[1] >= 0, "increase", "decrease")
+comp_24 <- ifelse(abs(vals_g[1]) >= abs(vals_b[1]), "larger", "smaller")
+min_age <- min(df$age)
+max_age <- max(df$age)
+@
+
+Between \Sexpr{min_age} and \Sexpr{max_age} months of age, doubling a child's age (a 100\% relative increase) appears to be associated with a constant additive \Sexpr{dir_24} in mean head circumference. Under the fitted models, each two-fold increase in age is associated with an estimated mean \Sexpr{dir_24} of \Sexpr{est_g}~cm (95\% CI: \Sexpr{lci_g} to \Sexpr{uci_g}~cm) in girls, and \Sexpr{est_b}~cm (95\% CI: \Sexpr{lci_b} to \Sexpr{uci_b}~cm) in boys. These results suggest that cranial growth slows down proportionally with age, with girls showing a slightly \Sexpr{comp_24} estimated gain per doubling of age than boys.
 
 \section{Modeling \texorpdfstring{PM$_{10}$}{PM10} with \texorpdfstring{SO$_2$}{SO2} in an air pollution data set}
 \label{sec:section3}
@@ -271,6 +385,17 @@ summary(ap)
 
 \section*{References}
 \label{sec:references}
+
+\begin{description}
+    \item[{\hypertarget{ref:barrera2015}{[1]}}]
+    Barrera-Gómez J, Basagaña X. Models with transformed variables: interpretation and software. Epidemiology. 2015;26(2):e16--17. Available from: \url{https://doi.org/10.1097/EDE.0000000000000247}.
+
+    \item[{\hypertarget{ref:tlm2025}{[2]}}]
+    Barrera-Gómez J, Basagaña X. Using the R package \texttt{tlm} to fit, visualize and interpret linear, logistic and Poisson regression models with transformed variables (tlm version 0.2.0). R package vignette; 2025. Available from: \url{https://cran.r-project.org/web/packages/tlm/vignettes/tlm.pdf}.
+
+    \item[{\hypertarget{ref:shs10}{[3]}}]
+    Barrera J. 10. Example of methods: Regression models with transformed variables. Interpretation and software. Lecture slides, Statistics in Health Sciences, BSc Degree in Applied Statistics, Universitat Autònoma de Barcelona (UAB); 2026/2027.
+\end{description}
 
 %\begin{description}
     % Include your references here
