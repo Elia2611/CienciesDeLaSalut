@@ -133,10 +133,18 @@ each of the two xlsx files, the variables of interest are the age in months and 
 \begin{knitrout}\footnotesize
 \definecolor{shadecolor}{rgb}{0.969, 0.969, 0.969}\color{fgcolor}\begin{kframe}
 \begin{alltt}
-\hldef{> }\hldef{girls} \hlkwb{<-} \hldef{(}\hlkwd{read_xlsx}\hldef{(}\hlsng{"data/hcfa-girls-0-5-zscores.xlsx"}\hldef{)}\hlopt{$}\hldef{M)}
-\hldef{> }\hldef{boys} \hlkwb{<-} \hldef{(}\hlkwd{read_xlsx}\hldef{(}\hlsng{"data/hcfa-boys-0-5-zscores.xlsx"}\hldef{)}\hlopt{$}\hldef{M)}
-\hldef{> }\hldef{age} \hlkwb{<-} \hldef{(}\hlkwd{read_xlsx}\hldef{(}\hlsng{"data/hcfa-boys-0-5-zscores.xlsx"}\hldef{)}\hlopt{$}\hldef{Month)}
-\hldef{> }\hldef{df} \hlkwb{<-} \hlkwd{data.frame}\hldef{(}\hlkwc{age}\hldef{=age,} \hlkwc{head.girls}\hldef{=girls,} \hlkwc{head.boys}\hldef{=boys)}
+\hldef{> }\hlcom{# Read files}
+\hldef{> }\hldef{girls} \hlkwb{<-} \hlkwd{read_xlsx}\hldef{(}\hlsng{"data/hcfa-girls-0-5-zscores.xlsx"}\hldef{)}
+\hldef{> }\hldef{boys} \hlkwb{<-} \hlkwd{read_xlsx}\hldef{(}\hlsng{"data/hcfa-boys-0-5-zscores.xlsx"}\hldef{)}
+\hldef{> }
+\hldef{> }\hlcom{# Merge, rename and convert to data frame}
+\hldef{> }\hldef{df} \hlkwb{<-} \hlkwd{as.data.frame}\hldef{(}\hlkwd{full_join}\hldef{(}
+\hldef{+ }  \hldef{girls} \hlopt{%>%} \hlkwd{select}\hldef{(}\hlkwc{age} \hldef{= Month,} \hlkwc{head.girls} \hldef{= M),}
+\hldef{+ }  \hldef{boys} \hlopt{%>%} \hlkwd{select}\hldef{(}\hlkwc{age} \hldef{= Month,} \hlkwc{head.boys} \hldef{= M),}
+\hldef{+ }  \hlkwc{by} \hldef{=} \hlsng{"age"}
+\hldef{+ }\hldef{))}
+\hldef{> }
+\hldef{> }\hlcom{# Exclude data at birth   }
 \hldef{> }\hldef{df} \hlkwb{<-} \hldef{df[df}\hlopt{$}\hldef{age}\hlopt{!=}\hlnum{0}\hldef{, ]}
 \hldef{> }\hlkwd{head}\hldef{(df)}
 \end{alltt}
@@ -155,17 +163,15 @@ each of the two xlsx files, the variables of interest are the age in months and 
 \subsection{Data visualization}
 \label{sec:subsec2.2}
 
-In this section, you will graphically explore the relationship between head circumference
-and age. First, you will create and show a figure and then, you will be asked for an
-interpretation.
+In this section, you will graphically explore the relationship between head circumference and age. First, you will create and show a figure and then, you will be asked for an interpretation.
 
 \subsubsection{Plot design}
 \label{sec:subsubsec2.2.1}
 
-Create a graphical visualization of the data, named Figure 1, as follows:
+Create a graphical visualization of the data, named Figure \ref{fig:fig_1}, as follows:
 
 \begin{enumerate}
-\item Figure 1 must include two plots, one of them on the left and another on the right.
+\item Figure \ref{fig:fig_1} must include two plots, one of them on the left and another on the right.
 
 \textbf{Hint:} Use \texttt{par(mfrow = c(1, 2), \ldots)}.
 
@@ -188,7 +194,7 @@ Create a graphical visualization of the data, named Figure 1, as follows:
 \end{kframe}
 \end{knitrout}
 
-\item Figure 1 must show a single title shared by the two plots, instead of a main for each plot. \textbf{Hint:} Use
+\item Figure \ref{fig:fig_1} must show a single title shared by the two plots, instead of a main for each plot. \textbf{Hint:} Use
 
 \begin{knitrout}\footnotesize
 \definecolor{shadecolor}{rgb}{0.969, 0.969, 0.969}\color{fgcolor}\begin{kframe}
@@ -202,16 +208,121 @@ Create a graphical visualization of the data, named Figure 1, as follows:
 \end{kframe}
 \end{knitrout}
 
-\item Figure 1 must include a detailed caption.
+\item Figure \ref{fig:fig_1} must include a detailed caption.
 \end{enumerate}
 
-\textbf{Show here your R code to create Figure 1.}
+\textbf{Show here your R code to create Figure \ref{fig:fig_1}.}
+\begin{knitrout}\footnotesize
+\definecolor{shadecolor}{rgb}{0.969, 0.969, 0.969}\color{fgcolor}\begin{kframe}
+\begin{alltt}
+\hldef{> }\hlcom{# Vertical axis shared by both plots}
+\hldef{> }\hldef{yticks} \hlkwb{<-} \hlkwd{pretty}\hldef{(}\hlkwd{c}\hldef{(df}\hlopt{$}\hldef{head.girls, df}\hlopt{$}\hldef{head.boys))}
+\hldef{> }\hldef{ylims} \hlkwb{<-} \hlkwd{range}\hldef{(}\hlkwd{c}\hldef{(yticks, df}\hlopt{$}\hldef{head.girls, df}\hlopt{$}\hldef{head.boys))}
+\hldef{> }
+\hldef{> }\hldef{xticks_left} \hlkwb{<-} \hlkwd{pretty}\hldef{(df}\hlopt{$}\hldef{age)}
+\hldef{> }\hldef{xlims} \hlkwb{<-} \hlkwd{range}\hldef{(df}\hlopt{$}\hldef{age)}
+\hldef{> }\hldef{xticks_right} \hlkwb{<-} \hlnum{2}\hlopt{^}\hldef{(}\hlkwd{ceiling}\hldef{(}\hlkwd{log2}\hldef{(xlims[}\hlnum{1}\hldef{]))}\hlopt{:}\hlkwd{floor}\hldef{(}\hlkwd{log2}\hldef{(xlims[}\hlnum{2}\hldef{])))}
+\hldef{> }
+\hldef{> }\hlcom{# Layout, two plots side by side, with outer margin on top for the title}
+\hldef{> }\hlkwd{par}\hldef{(}\hlkwc{mfrow} \hldef{=} \hlkwd{c}\hldef{(}\hlnum{1}\hldef{,} \hlnum{2}\hldef{),} \hlkwc{oma} \hldef{=} \hlkwd{c}\hldef{(}\hlnum{0}\hldef{,} \hlnum{0}\hldef{,} \hlnum{3}\hldef{,} \hlnum{0}\hldef{))}
+\hldef{> }
+\hldef{> }\hlcom{# Left plot: natural scale}
+\hldef{> }\hlcom{# xaxt = "n" and yaxt = "n" suppress the default axes, which are drawn}
+\hldef{> }\hlcom{# manually below with the desired labels and ticks}
+\hldef{> }\hlkwd{plot}\hldef{(df}\hlopt{$}\hldef{age, df}\hlopt{$}\hldef{head.boys,} \hlkwc{col} \hldef{=} \hlsng{"blue"}\hldef{,} \hlkwc{type} \hldef{=} \hlsng{"o"}\hldef{,} \hlkwc{pch} \hldef{=} \hlnum{16}\hldef{,} \hlkwc{xlab} \hldef{=} \hlsng{"Age (months)"}\hldef{,}
+\hldef{+ }     \hlkwc{ylim} \hldef{= ylims,} \hlkwc{ylab} \hldef{=} \hlsng{"Head circumference (cm)"}\hldef{,}
+\hldef{+ }     \hlkwc{main} \hldef{=} \hlsng{"Natural scale"}\hldef{,} \hlkwc{xaxt} \hldef{=} \hlsng{"n"}\hldef{,} \hlkwc{yaxt} \hldef{=} \hlsng{"n"}\hldef{)}
+\hldef{> }
+\hldef{> }\hlkwd{lines}\hldef{(df}\hlopt{$}\hldef{age, df}\hlopt{$}\hldef{head.girls,} \hlkwc{type} \hldef{=} \hlsng{"o"}\hldef{,}
+\hldef{+ }      \hlkwc{pch} \hldef{=} \hlnum{17}\hldef{,} \hlkwc{col} \hldef{=} \hlsng{"red"}\hldef{)}
+\hldef{> }\hlkwd{axis}\hldef{(}\hlnum{1}\hldef{,} \hlkwc{at} \hldef{= xticks_left,} \hlkwc{labels} \hldef{= xticks_left)}       \hlcom{# horizontal axis: age groups}
+\hldef{> }\hlkwd{axis}\hldef{(}\hlnum{2}\hldef{,} \hlkwc{at} \hldef{= yticks,} \hlkwc{labels} \hldef{= yticks,} \hlkwc{las} \hldef{=} \hlnum{1}\hldef{)} \hlcom{# vertical axis: same ticks in both plots}
+\hldef{> }\hlkwd{legend}\hldef{(}\hlsng{"topleft"}\hldef{,}
+\hldef{+ }       \hlkwc{legend} \hldef{=} \hlkwd{c}\hldef{(}\hlsng{"Girls"}\hldef{,} \hlsng{"Boys"}\hldef{),}
+\hldef{+ }       \hlkwc{col} \hldef{=} \hlkwd{c}\hldef{(}\hlsng{"red"}\hldef{,} \hlsng{"blue"}\hldef{),}
+\hldef{+ }       \hlkwc{pch} \hldef{=} \hlkwd{c}\hldef{(}\hlnum{17}\hldef{,} \hlnum{16}\hldef{),}
+\hldef{+ }       \hlkwc{lty} \hldef{=} \hlnum{1}\hldef{)}
+\hldef{> }
+\hldef{> }
+\hldef{> }\hlcom{# Right plot: logarithmic scale on the horizontal axis}
+\hldef{> }\hlcom{# log = "x" plots the age in log scale, xlim and the tick labels are given in}
+\hldef{> }\hlcom{# the natural scale, so the labels show the age in months, not their logarithms}
+\hldef{> }\hlkwd{plot}\hldef{(df}\hlopt{$}\hldef{age, df}\hlopt{$}\hldef{head.boys,} \hlkwc{col} \hldef{=} \hlsng{"blue"}\hldef{,} \hlkwc{type} \hldef{=} \hlsng{"o"}\hldef{,} \hlkwc{pch} \hldef{=} \hlnum{16}\hldef{,} \hlkwc{log} \hldef{=} \hlsng{"x"}\hldef{,} \hlkwc{xlab} \hldef{=} \hlsng{"Age (months)"}\hldef{,}
+\hldef{+ }     \hlkwc{ylim} \hldef{= ylims,} \hlkwc{ylab} \hldef{=} \hlsng{"Head circumference (cm)"}\hldef{,}
+\hldef{+ }     \hlkwc{main} \hldef{=} \hlsng{"Logarithmic scale"}\hldef{,} \hlkwc{xaxt} \hldef{=} \hlsng{"n"}\hldef{,} \hlkwc{yaxt} \hldef{=} \hlsng{"n"}\hldef{)}
+\hldef{> }\hlkwd{lines}\hldef{(df}\hlopt{$}\hldef{age, df}\hlopt{$}\hldef{head.girls,} \hlkwc{type} \hldef{=} \hlsng{"o"}\hldef{,}
+\hldef{+ }      \hlkwc{pch} \hldef{=} \hlnum{17}\hldef{,} \hlkwc{col} \hldef{=} \hlsng{"red"}\hldef{)}
+\hldef{> }
+\hldef{> }\hlkwd{axis}\hldef{(}\hlnum{1}\hldef{,} \hlkwc{at} \hldef{= xticks_right,} \hlkwc{labels} \hldef{= xticks_right)}
+\hldef{> }\hlkwd{axis}\hldef{(}\hlnum{2}\hldef{,} \hlkwc{at} \hldef{= yticks,} \hlkwc{labels} \hldef{= yticks,} \hlkwc{las} \hldef{=} \hlnum{1}\hldef{)}
+\hldef{> }
+\hldef{> }\hlkwd{legend}\hldef{(}\hlsng{"topleft"}\hldef{,}
+\hldef{+ }       \hlkwc{legend} \hldef{=} \hlkwd{c}\hldef{(}\hlsng{"Girls"}\hldef{,} \hlsng{"Boys"}\hldef{),}
+\hldef{+ }       \hlkwc{col} \hldef{=} \hlkwd{c}\hldef{(}\hlsng{"red"}\hldef{,} \hlsng{"blue"}\hldef{),}
+\hldef{+ }       \hlkwc{pch} \hldef{=} \hlkwd{c}\hldef{(}\hlnum{17}\hldef{,} \hlnum{16}\hldef{),}
+\hldef{+ }       \hlkwc{lty} \hldef{=} \hlnum{1}\hldef{)}
+\hldef{> }
+\hldef{> }\hlcom{# Title shared by both plots}
+\hldef{> }\hlkwd{title}\hldef{(}\hlkwc{main} \hldef{=} \hlsng{"Head circumference for boys and girls by age"}\hldef{,}
+\hldef{+ }      \hlkwc{outer} \hldef{=} \hlnum{TRUE}\hldef{,} \hlkwc{line} \hldef{=} \hlnum{1}\hldef{)}
+\end{alltt}
+\end{kframe}\begin{figure}[H]
+
+{\centering \includegraphics[width=\textwidth]{figure/fig_1-1} 
+
+}
+
+\caption[Head circumference in cm for boys (in blue) and girls (in red) by age in months]{Head circumference in cm for boys (in blue) and girls (in red) by age in months. Left: Head circumference by age in natural scale. Right: Head circumference by age in logarithmic scale, with labels in natural scale. Both plots share the same vertical axis.}\label{fig:fig_1}
+\end{figure}
+
+\end{knitrout}
 
 \subsubsection{Interpretation}
 \label{sec:subsubsec2.2.2}
 
-Explain (maximum 60 words) how Figure 1 can help in assuming an appropriate functional
-relationship between head circumference and age.
+Explain (maximum 60 words) how Figure \ref{fig:fig_1} can help in assuming an appropriate functional relationship between head circumference and age.
+\begin{knitrout}\footnotesize
+\definecolor{shadecolor}{rgb}{0.969, 0.969, 0.969}\color{fgcolor}\begin{kframe}
+\begin{alltt}
+\hldef{> }  \hldef{trend} \hlkwb{<-} \hlkwa{if} \hldef{(}\hlkwd{all}\hldef{(}\hlkwd{diff}\hldef{(df}\hlopt{$}\hldef{head.boys)} \hlopt{<} \hlnum{0}\hldef{)} \hlopt{&} \hlkwd{all}\hldef{(}\hlkwd{diff}\hldef{(df}\hlopt{$}\hldef{head.girls)} \hlopt{<} \hlnum{0}\hldef{)) \{}
+\hldef{+ }  \hlsng{" decreasing"} \hlcom{# strictly decreasing}
+\hldef{+ }\hldef{\}} \hlkwa{else if} \hldef{(}\hlkwd{all}\hldef{(}\hlkwd{diff}\hldef{(df}\hlopt{$}\hldef{head.boys)} \hlopt{>} \hlnum{0}\hldef{)} \hlopt{&} \hlkwd{all}\hldef{(}\hlkwd{diff}\hldef{(df}\hlopt{$}\hldef{head.girls)} \hlopt{>} \hlnum{0}\hldef{)) \{}
+\hldef{+ }  \hlsng{"n increasing"}                        \hlcom{# strictly increasing}
+\hldef{+ }\hldef{\}} \hlkwa{else} \hldef{\{}
+\hldef{+ }  \hlsng{" non stable"}  \hlcom{# neither}
+\hldef{+ }\hldef{\}}
+\hldef{> }
+\hldef{> }  \hldef{stabilization} \hlkwb{<-} \hlkwa{if} \hldef{(}\hlkwd{all}\hldef{(}\hlkwd{diff}\hldef{(}\hlkwd{diff}\hldef{(df}\hlopt{$}\hldef{head.boys))} \hlopt{<} \hlnum{0}\hldef{)} \hlopt{&} \hlkwd{all}\hldef{(}\hlkwd{diff}\hldef{(}\hlkwd{diff}\hldef{(df}\hlopt{$}\hldef{head.girls))} \hlopt{<} \hlnum{0}\hldef{)) \{}
+\hldef{+ }  \hlsng{" that gradually stabilizes"} \hlcom{# strictly decreasing}
+\hldef{+ }\hldef{\}} \hlkwa{else if} \hldef{(}\hlkwd{all}\hldef{(}\hlkwd{diff}\hldef{(}\hlkwd{diff}\hldef{(df}\hlopt{$}\hldef{head.boys))} \hlopt{>} \hlnum{0}\hldef{)} \hlopt{&} \hlkwd{all}\hldef{(}\hlkwd{diff}\hldef{(}\hlkwd{diff}\hldef{(df}\hlopt{$}\hldef{head.girls))} \hlopt{>} \hlnum{0}\hldef{)) \{}
+\hldef{+ }  \hlsng{" that gradually accelerates"}                        \hlcom{# strictly increasing}
+\hldef{+ }\hldef{\}} \hlkwa{else} \hldef{\{}
+\hldef{+ }  \hlsng{""}  \hlcom{# neither}
+\hldef{+ }\hldef{\}}
+\hldef{> }  
+\hldef{> }  \hldef{log_age} \hlkwb{<-} \hlkwd{log}\hldef{(}\hlkwd{ifelse}\hldef{(df}\hlopt{$}\hldef{age} \hlopt{==} \hlnum{0}\hldef{,} \hlnum{1e-5}\hldef{, df}\hlopt{$}\hldef{age))}
+\hldef{> }  \hldef{r2_boys} \hlkwb{<-} \hlkwd{cor}\hldef{(log_age, df}\hlopt{$}\hldef{head.boys)}\hlopt{^}\hlnum{2}
+\hldef{> }  \hldef{r2_girls} \hlkwb{<-} \hlkwd{cor}\hldef{(log_age, df}\hlopt{$}\hldef{head.girls)}\hlopt{^}\hlnum{2}
+\hldef{> }
+\hldef{> }  \hldef{is_log_linear} \hlkwb{<-} \hldef{(r2_boys} \hlopt{>} \hlnum{0.90}\hldef{)} \hlopt{&} \hldef{(r2_girls} \hlopt{>} \hlnum{0.90}\hldef{)}
+\hldef{> }  \hldef{log_line} \hlkwb{<-} \hlkwa{if}\hldef{(is_log_linear} \hlopt{&} \hldef{trend} \hlopt{==} \hlsng{"n increasing"}\hldef{)\{}
+\hldef{+ }    \hlsng{"more closely resembles an upward-sloping straight line."}
+\hldef{+ }  \hldef{\}} \hlkwa{else if}\hldef{(is_log_linear} \hlopt{&} \hldef{trend} \hlopt{==} \hlsng{"decreasing"}\hldef{)\{}
+\hldef{+ }    \hlsng{"more closely resembles a downward-sloping straight line."}
+\hldef{+ }  \hldef{\}} \hlkwa{else}\hldef{\{}
+\hldef{+ }    \hlsng{"does not provide useful information."}
+\hldef{+ }  \hldef{\}}
+\hldef{> }  
+\hldef{> }  \hldef{conclusion} \hlkwb{<-} \hlkwa{if}\hldef{(is_log_linear) \{}
+\hldef{+ }    \hlsng{"This suggests a potential logarithmic relationship between head circumference and age
+    which serves as the basis for the following section."}
+\hldef{+ }  \hldef{\}} \hlkwa{else} \hldef{\{}\hlsng{""}\hldef{\}}
+\end{alltt}
+\end{kframe}
+\end{knitrout}
+
+Figure \ref{fig:fig_1} shows an increasing relationship between head circumference and age that gradually stabilizes. When the age is plotted on a logarithmic scale, the result more closely resembles an upward-sloping straight line. This suggests a potential logarithmic relationship between head circumference and age
+    which serves as the basis for the following section.
 
 \subsection{Modeling}
 \label{sec:subsec2.3}

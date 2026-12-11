@@ -60,6 +60,7 @@ library(epitools)
 # install.packages("readxl")
 library(readxl)
 library(tlm)
+library(dplyr)
 @
 
 <<setting, include=FALSE, purl=FALSE>>=
@@ -105,10 +106,18 @@ each of the two xlsx files, the variables of interest are the age in months and 
 \textbf{Show here your R code to get your final \textit{data.frame}.}
 
 <<data, include=TRUE>>=
-girls <- (read_xlsx("data/hcfa-girls-0-5-zscores.xlsx")$M)
-boys <- (read_xlsx("data/hcfa-boys-0-5-zscores.xlsx")$M)
-age <- (read_xlsx("data/hcfa-boys-0-5-zscores.xlsx")$Month)
-df <- data.frame(age=age, head.girls=girls, head.boys=boys)
+# Read files
+girls <- read_xlsx("data/hcfa-girls-0-5-zscores.xlsx")
+boys <- read_xlsx("data/hcfa-boys-0-5-zscores.xlsx")
+
+# Merge, rename and convert to data frame
+df <- as.data.frame(full_join(
+  girls %>% select(age = Month, head.girls = M),
+  boys %>% select(age = Month, head.boys = M),
+  by = "age"
+))
+
+# Exclude data at birth   
 df <- df[df$age!=0, ]
 head(df)
 @
@@ -116,17 +125,15 @@ head(df)
 \subsection{Data visualization}
 \label{sec:subsec2.2}
 
-In this section, you will graphically explore the relationship between head circumference
-and age. First, you will create and show a figure and then, you will be asked for an
-interpretation.
+In this section, you will graphically explore the relationship between head circumference and age. First, you will create and show a figure and then, you will be asked for an interpretation.
 
 \subsubsection{Plot design}
 \label{sec:subsubsec2.2.1}
 
-Create a graphical visualization of the data, named Figure 1, as follows:
+Create a graphical visualization of the data, named Figure \ref{fig:fig_1}, as follows:
 
 \begin{enumerate}
-\item Figure 1 must include two plots, one of them on the left and another on the right.
+\item Figure \ref{fig:fig_1} must include two plots, one of them on the left and another on the right.
 
 \textbf{Hint:} Use \texttt{par(mfrow = c(1, 2), \ldots)}.
 
@@ -145,7 +152,7 @@ Create a graphical visualization of the data, named Figure 1, as follows:
   axis(2, at = ...)
 @
 
-\item Figure 1 must show a single title shared by the two plots, instead of a main for each plot. \textbf{Hint:} Use
+\item Figure \ref{fig:fig_1} must show a single title shared by the two plots, instead of a main for each plot. \textbf{Hint:} Use
 
 <<code_hint_2, eval=FALSE>>=
   # you need to fill in "..." with convenient values and/or argument = value
@@ -155,16 +162,106 @@ Create a graphical visualization of the data, named Figure 1, as follows:
   title(..., outer = TRUE, line = ...)
 @
 
-\item Figure 1 must include a detailed caption.
+\item Figure \ref{fig:fig_1} must include a detailed caption.
 \end{enumerate}
 
-\textbf{Show here your R code to create Figure 1.}
+\textbf{Show here your R code to create Figure \ref{fig:fig_1}.}
+<<fig_1, fig.pos='H', fig.align='center', fig.width=10, fig.height=5, out.width='\\textwidth', fig.cap="Head circumference in cm for boys (in blue) and girls (in red) by age in months. Left: Head circumference by age in natural scale. Right: Head circumference by age in logarithmic scale, with labels in natural scale. Both plots share the same vertical axis.">>=
+
+# Vertical axis shared by both plots
+yticks <- pretty(c(df$head.girls, df$head.boys))
+ylims <- range(c(yticks, df$head.girls, df$head.boys))
+
+xticks_left <- pretty(df$age)
+xlims <- range(df$age)
+xticks_right <- 2^(ceiling(log2(xlims[1])):floor(log2(xlims[2])))
+
+# Layout, two plots side by side, with outer margin on top for the title
+par(mfrow = c(1, 2), oma = c(0, 0, 3, 0))
+
+# Left plot: natural scale
+# xaxt = "n" and yaxt = "n" suppress the default axes, which are drawn
+# manually below with the desired labels and ticks
+plot(df$age, df$head.boys, col = "blue", type = "o", pch = 16, xlab = "Age (months)", 
+     ylim = ylims, ylab = "Head circumference (cm)", 
+     main = "Natural scale", xaxt = "n", yaxt = "n")
+
+lines(df$age, df$head.girls, type = "o",
+      pch = 17, col = "red")
+axis(1, at = xticks_left, labels = xticks_left)       # horizontal axis: age groups
+axis(2, at = yticks, labels = yticks, las = 1) # vertical axis: same ticks in both plots
+legend("topleft",
+       legend = c("Girls", "Boys"),
+       col = c("red", "blue"),
+       pch = c(17, 16),
+       lty = 1)
+
+
+# Right plot: logarithmic scale on the horizontal axis
+# log = "x" plots the age in log scale, xlim and the tick labels are given in
+# the natural scale, so the labels show the age in months, not their logarithms
+plot(df$age, df$head.boys, col = "blue", type = "o", pch = 16, log = "x", xlab = "Age (months)", 
+     ylim = ylims, ylab = "Head circumference (cm)", 
+     main = "Logarithmic scale", xaxt = "n", yaxt = "n")
+lines(df$age, df$head.girls, type = "o",
+      pch = 17, col = "red")
+
+axis(1, at = xticks_right, labels = xticks_right)
+axis(2, at = yticks, labels = yticks, las = 1)
+
+legend("topleft",
+       legend = c("Girls", "Boys"),
+       col = c("red", "blue"),
+       pch = c(17, 16),
+       lty = 1)
+
+# Title shared by both plots
+title(main = "Head circumference for boys and girls by age",
+      outer = TRUE, line = 1)
+@
 
 \subsubsection{Interpretation}
 \label{sec:subsubsec2.2.2}
 
-Explain (maximum 60 words) how Figure 1 can help in assuming an appropriate functional
-relationship between head circumference and age.
+Explain (maximum 60 words) how Figure \ref{fig:fig_1} can help in assuming an appropriate functional relationship between head circumference and age.
+<<fig1_interpretation>>=
+  trend <- if (all(diff(df$head.boys) < 0) & all(diff(df$head.girls) < 0)) {
+  " decreasing" # strictly decreasing
+} else if (all(diff(df$head.boys) > 0) & all(diff(df$head.girls) > 0)) {
+  "n increasing"                        # strictly increasing
+} else {
+  " non stable"  # neither
+}
+
+  stabilization <- if (all(diff(diff(df$head.boys)) < 0) & all(diff(diff(df$head.girls)) < 0)) {
+  " that gradually stabilizes" # strictly decreasing
+} else if (all(diff(diff(df$head.boys)) > 0) & all(diff(diff(df$head.girls)) > 0)) {
+  " that gradually accelerates"                        # strictly increasing
+} else {
+  ""  # neither
+}
+  
+  log_age <- log(ifelse(df$age == 0, 1e-5, df$age))
+  r2_boys <- cor(log_age, df$head.boys)^2
+  r2_girls <- cor(log_age, df$head.girls)^2
+
+  is_log_linear <- (r2_boys > 0.90) & (r2_girls > 0.90)
+  log_line <- if(is_log_linear & trend == "n increasing"){
+    "more closely resembles an upward-sloping straight line."
+  } else if(is_log_linear & trend == "decreasing"){
+    "more closely resembles a downward-sloping straight line."
+  } else{
+    "does not provide useful information."
+  }
+  
+  conclusion <- if(is_log_linear) {
+    "This suggests a potential logarithmic relationship between head circumference and age
+    which serves as the basis for the following section."
+  } else {""}
+  
+@
+
+Figure \ref{fig:fig_1} shows a\Sexpr{trend} relationship between head circumference and age\Sexpr{stabilization}. When the age is plotted on a logarithmic scale, the result \Sexpr{log_line} \Sexpr{conclusion}
 
 \subsection{Modeling}
 \label{sec:subsec2.3}
