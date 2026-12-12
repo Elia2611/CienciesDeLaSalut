@@ -716,7 +716,74 @@ Create a graphical visualization of the data, named Figure 3, as follows:
 
 \textbf{Show here your \R\ code to create Figure 3.}
 
+\begin{knitrout}\footnotesize
+\definecolor{shadecolor}{rgb}{0.969, 0.969, 0.969}\color{fgcolor}\begin{kframe}
+\begin{alltt}
+\hldef{> }\hlcom{# Vertical and horizontal axis}
+\hldef{> }\hldef{yticks_left} \hlkwb{<-} \hlkwd{pretty}\hldef{(ap}\hlopt{$}\hldef{PM10)}
+\hldef{> }\hldef{ylims_left} \hlkwb{<-} \hlkwd{range}\hldef{(}\hlkwd{c}\hldef{(yticks_left, ap}\hlopt{$}\hldef{PM10))}
+\hldef{> }\hldef{ylims_right} \hlkwb{<-} \hlkwd{range}\hldef{(ap}\hlopt{$}\hldef{PM10)}
+\hldef{> }\hldef{yticks_right} \hlkwb{<-} \hlnum{2}\hlopt{^}\hldef{(}\hlkwd{ceiling}\hldef{(}\hlkwd{log2}\hldef{(ylims_right[}\hlnum{1}\hldef{]))}\hlopt{:}\hlkwd{floor}\hldef{(}\hlkwd{log2}\hldef{(ylims_right[}\hlnum{2}\hldef{])))}
+\hldef{> }
+\hldef{> }\hldef{xticks_left} \hlkwb{<-} \hlkwd{pretty}\hldef{(ap}\hlopt{$}\hldef{SO2)}
+\hldef{> }\hldef{xlims_left} \hlkwb{<-} \hlkwd{range}\hldef{(}\hlkwd{c}\hldef{(xticks_left, ap}\hlopt{$}\hldef{SO2))}
+\hldef{> }\hldef{xlims_right} \hlkwb{<-} \hlkwd{range}\hldef{(ap}\hlopt{$}\hldef{SO2)}
+\hldef{> }\hldef{xticks_right} \hlkwb{<-} \hlnum{2}\hlopt{^}\hldef{(}\hlkwd{ceiling}\hldef{(}\hlkwd{log2}\hldef{(xlims_right[}\hlnum{1}\hldef{]))}\hlopt{:}\hlkwd{floor}\hldef{(}\hlkwd{log2}\hldef{(xlims_right[}\hlnum{2}\hldef{])))}
+\hldef{> }
+\hldef{> }\hlcom{# Layout, two plots side by side, with outer margin on top for the title}
+\hldef{> }\hlkwd{par}\hldef{(}\hlkwc{mfrow} \hldef{=} \hlkwd{c}\hldef{(}\hlnum{1}\hldef{,} \hlnum{2}\hldef{),} \hlkwc{oma} \hldef{=} \hlkwd{c}\hldef{(}\hlnum{0}\hldef{,} \hlnum{0}\hldef{,} \hlnum{3}\hldef{,} \hlnum{0}\hldef{))}
+\hldef{> }
+\hldef{> }\hlcom{# Left plot: natural scale}
+\hldef{> }\hlcom{# xaxt = "n" and yaxt = "n" suppress the default axes, which are drawn}
+\hldef{> }\hlcom{# manually below with the desired labels and ticks}
+\hldef{> }\hlkwd{plot}\hldef{(ap}\hlopt{$}\hldef{SO2[ap}\hlopt{$}\hldef{season} \hlopt{==} \hlsng{"summer"}\hldef{], ap}\hlopt{$}\hldef{PM10[ap}\hlopt{$}\hldef{season} \hlopt{==} \hlsng{"summer"}\hldef{],}
+\hldef{+ }     \hlkwc{col} \hldef{=} \hlsng{"orange"}\hldef{,} \hlkwc{type} \hldef{=} \hlsng{"p"}\hldef{,} \hlkwc{pch} \hldef{=} \hlnum{16}\hldef{,}
+\hldef{+ }     \hlkwc{xlim} \hldef{= xlims_left,} \hlkwc{xlab} \hldef{=} \hlkwd{expression}\hldef{(SO[}\hlnum{2}\hldef{]}\hlopt{~}\hlsng{"(ppb)"}\hldef{),}
+\hldef{+ }     \hlkwc{ylim} \hldef{= ylims_left,} \hlkwc{ylab} \hldef{=} \hlkwd{expression}\hldef{(PM[}\hlnum{10}\hldef{]}\hlopt{~}\hlsng{"("}\hlopt{*}\hldef{mu}\hlopt{*}\hlsng{"g/m"}\hlopt{^}\hlnum{3}\hlopt{*}\hlsng{")"}\hldef{),}
+\hldef{+ }     \hlkwc{main} \hldef{=} \hlsng{"Natural scale"}\hldef{,} \hlkwc{xaxt} \hldef{=} \hlsng{"n"}\hldef{,} \hlkwc{yaxt} \hldef{=} \hlsng{"n"}\hldef{)}
+\hldef{> }
+\hldef{> }\hlkwd{points}\hldef{(ap}\hlopt{$}\hldef{SO2[ap}\hlopt{$}\hldef{season} \hlopt{==} \hlsng{"winter"}\hldef{], ap}\hlopt{$}\hldef{PM10[ap}\hlopt{$}\hldef{season} \hlopt{==} \hlsng{"winter"}\hldef{],}
+\hldef{+ }      \hlkwc{pch} \hldef{=} \hlnum{17}\hldef{,} \hlkwc{col} \hldef{=} \hlsng{"green"}\hldef{)}
+\hldef{> }\hlkwd{axis}\hldef{(}\hlnum{1}\hldef{,} \hlkwc{at} \hldef{= xticks_left,} \hlkwc{labels} \hldef{= xticks_left)}       \hlcom{# horizontal axis: SO2 levels}
+\hldef{> }\hlkwd{axis}\hldef{(}\hlnum{2}\hldef{,} \hlkwc{at} \hldef{= yticks_left,} \hlkwc{labels} \hldef{= yticks_left,} \hlkwc{las} \hldef{=} \hlnum{1}\hldef{)} \hlcom{# vertical axis: same ticks in both plots}
+\hldef{> }\hlkwd{legend}\hldef{(}\hlsng{"topleft"}\hldef{,}
+\hldef{+ }       \hlkwc{legend} \hldef{=} \hlkwd{c}\hldef{(}\hlsng{"Summer"}\hldef{,} \hlsng{"Winter"}\hldef{),}
+\hldef{+ }       \hlkwc{col} \hldef{=} \hlkwd{c}\hldef{(}\hlsng{"orange"}\hldef{,} \hlsng{"green"}\hldef{),}
+\hldef{+ }       \hlkwc{pch} \hldef{=} \hlkwd{c}\hldef{(}\hlnum{17}\hldef{,} \hlnum{16}\hldef{))}
+\hldef{> }
+\hldef{> }
+\hldef{> }\hlcom{# Right plot: logarithmic scale on both axis}
+\hldef{> }\hlcom{# log = "xy" plots both SO2 and PM10 levels in log scale}
+\hldef{> }\hlkwd{plot}\hldef{(ap}\hlopt{$}\hldef{SO2[ap}\hlopt{$}\hldef{season} \hlopt{==} \hlsng{"summer"}\hldef{], ap}\hlopt{$}\hldef{PM10[ap}\hlopt{$}\hldef{season} \hlopt{==} \hlsng{"summer"}\hldef{],}
+\hldef{+ }     \hlkwc{col} \hldef{=} \hlsng{"orange"}\hldef{,} \hlkwc{type} \hldef{=} \hlsng{"p"}\hldef{,} \hlkwc{pch} \hldef{=} \hlnum{16}\hldef{,} \hlkwc{log} \hldef{=} \hlsng{"xy"}\hldef{,}
+\hldef{+ }     \hlkwc{xlim} \hldef{= xlims_right,} \hlkwc{xlab} \hldef{=} \hlkwd{expression}\hldef{(SO[}\hlnum{2}\hldef{]}\hlopt{~}\hlsng{"(ppb)"}\hldef{),}
+\hldef{+ }     \hlkwc{ylim} \hldef{= ylims_right,} \hlkwc{ylab} \hldef{=} \hlkwd{expression}\hldef{(PM[}\hlnum{10}\hldef{]}\hlopt{~}\hlsng{"("}\hlopt{*}\hldef{mu}\hlopt{*}\hlsng{"g/m"}\hlopt{^}\hlnum{3}\hlopt{*}\hlsng{")"}\hldef{),}
+\hldef{+ }     \hlkwc{main} \hldef{=} \hlsng{"Logarithmic scale"}\hldef{,} \hlkwc{xaxt} \hldef{=} \hlsng{"n"}\hldef{,} \hlkwc{yaxt} \hldef{=} \hlsng{"n"}\hldef{)}
+\hldef{> }\hlkwd{points}\hldef{(ap}\hlopt{$}\hldef{SO2[ap}\hlopt{$}\hldef{season} \hlopt{==} \hlsng{"winter"}\hldef{], ap}\hlopt{$}\hldef{PM10[ap}\hlopt{$}\hldef{season} \hlopt{==} \hlsng{"winter"}\hldef{],}
+\hldef{+ }      \hlkwc{pch} \hldef{=} \hlnum{17}\hldef{,} \hlkwc{col} \hldef{=} \hlsng{"green"}\hldef{)}
+\hldef{> }
+\hldef{> }\hlkwd{axis}\hldef{(}\hlnum{1}\hldef{,} \hlkwc{at} \hldef{= xticks_right,} \hlkwc{labels} \hldef{= xticks_right)}
+\hldef{> }\hlkwd{axis}\hldef{(}\hlnum{2}\hldef{,} \hlkwc{at} \hldef{= yticks_right,} \hlkwc{labels} \hldef{= yticks_right,} \hlkwc{las} \hldef{=} \hlnum{1}\hldef{)}
+\hldef{> }
+\hldef{> }\hlkwd{legend}\hldef{(}\hlsng{"topleft"}\hldef{,}
+\hldef{+ }       \hlkwc{legend} \hldef{=} \hlkwd{c}\hldef{(}\hlsng{"Summer"}\hldef{,} \hlsng{"Winter"}\hldef{),}
+\hldef{+ }       \hlkwc{col} \hldef{=} \hlkwd{c}\hldef{(}\hlsng{"orange"}\hldef{,} \hlsng{"green"}\hldef{),}
+\hldef{+ }       \hlkwc{pch} \hldef{=} \hlkwd{c}\hldef{(}\hlnum{16}\hldef{,} \hlnum{17}\hldef{))}
+\hldef{> }
+\hldef{> }\hlcom{# Title shared by both plots}
+\hldef{> }\hlkwd{title}\hldef{(}\hlkwc{main} \hldef{=} \hlkwd{expression}\hldef{(}\hlsng{"Relationship between "} \hlopt{*} \hldef{PM[}\hlnum{10}\hldef{]} \hlopt{*} \hlsng{" and "} \hlopt{*} \hldef{SO[}\hlnum{2}\hldef{]),}
+\hldef{+ }      \hlkwc{outer} \hldef{=} \hlnum{TRUE}\hldef{,} \hlkwc{line} \hldef{=} \hlnum{1}\hldef{)}
+\end{alltt}
+\end{kframe}\begin{figure}[H]
 
+{\centering \includegraphics[width=\textwidth]{figure/fig_3-1} 
+
+}
+
+\caption{PM$_{10}$ levels in $\mu$g/m$^{3}$ for summer (in yellow) and winter (in green) by SO$_2$ levels in ppb. Left: PM$_{10}$ levels by SO$_2$ levels in natural scale. Right: PM$_{10}$ levels by SO$_2$ levels in logarithmic scale, with labels in natural scale.}\label{fig:fig_3}
+\end{figure}
+
+\end{knitrout}
 
 
 \subsubsection{Interpretation}

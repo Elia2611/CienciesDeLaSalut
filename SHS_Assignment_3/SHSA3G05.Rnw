@@ -520,7 +520,63 @@ title(..., outer = TRUE, line = ...)
 
 \textbf{Show here your \R\ code to create Figure 3.}
 
+<<fig_3, fig.pos='H', fig.align='center', fig.width=10, fig.height=5, out.width='\\textwidth', fig.cap="PM$_{10}$ levels in $\\mu$g/m$^{3}$ for summer (in yellow) and winter (in green) by SO$_2$ levels in ppb. Left: PM$_{10}$ levels by SO$_2$ levels in natural scale. Right: PM$_{10}$ levels by SO$_2$ levels in logarithmic scale, with labels in natural scale.">>=
 
+# Vertical and horizontal axis
+yticks_left <- pretty(ap$PM10)
+ylims_left <- range(c(yticks_left, ap$PM10))
+ylims_right <- range(ap$PM10)
+yticks_right <- 2^(ceiling(log2(ylims_right[1])):floor(log2(ylims_right[2])))
+
+xticks_left <- pretty(ap$SO2)
+xlims_left <- range(c(xticks_left, ap$SO2))
+xlims_right <- range(ap$SO2)
+xticks_right <- 2^(ceiling(log2(xlims_right[1])):floor(log2(xlims_right[2])))
+
+# Layout, two plots side by side, with outer margin on top for the title
+par(mfrow = c(1, 2), oma = c(0, 0, 3, 0))
+
+# Left plot: natural scale
+# xaxt = "n" and yaxt = "n" suppress the default axes, which are drawn
+# manually below with the desired labels and ticks
+plot(ap$SO2[ap$season == "summer"], ap$PM10[ap$season == "summer"], 
+     col = "orange", type = "p", pch = 16, 
+     xlim = xlims_left, xlab = expression(SO[2]~"(ppb)"), 
+     ylim = ylims_left, ylab = expression(PM[10]~"("*mu*"g/m"^3*")"), 
+     main = "Natural scale", xaxt = "n", yaxt = "n")
+
+points(ap$SO2[ap$season == "winter"], ap$PM10[ap$season == "winter"],
+      pch = 17, col = "green")
+axis(1, at = xticks_left, labels = xticks_left)       # horizontal axis: SO2 levels
+axis(2, at = yticks_left, labels = yticks_left, las = 1) # vertical axis: same ticks in both plots
+legend("topleft",
+       legend = c("Summer", "Winter"),
+       col = c("orange", "green"),
+       pch = c(17, 16))
+
+
+# Right plot: logarithmic scale on both axis
+# log = "xy" plots both SO2 and PM10 levels in log scale
+plot(ap$SO2[ap$season == "summer"], ap$PM10[ap$season == "summer"], 
+     col = "orange", type = "p", pch = 16, log = "xy", 
+     xlim = xlims_right, xlab = expression(SO[2]~"(ppb)"), 
+     ylim = ylims_right, ylab = expression(PM[10]~"("*mu*"g/m"^3*")"), 
+     main = "Logarithmic scale", xaxt = "n", yaxt = "n")
+points(ap$SO2[ap$season == "winter"], ap$PM10[ap$season == "winter"],
+      pch = 17, col = "green")
+
+axis(1, at = xticks_right, labels = xticks_right)
+axis(2, at = yticks_right, labels = yticks_right, las = 1)
+
+legend("topleft",
+       legend = c("Summer", "Winter"),
+       col = c("orange", "green"),
+       pch = c(16, 17))
+
+# Title shared by both plots
+title(main = expression("Relationship between " * PM[10] * " and " * SO[2]),
+      outer = TRUE, line = 1)
+@
 
 
 \subsubsection{Interpretation}
