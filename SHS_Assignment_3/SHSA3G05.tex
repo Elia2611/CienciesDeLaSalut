@@ -1385,6 +1385,77 @@ My recommendation: Try Solution 1 first, then click Compile PDF again in RStudio
 
 \textbf{Use:} Based on this response, we resolved the warning using the first proposed solution. Artificial intelligence was used to identify and solve the LaTeX compilation warning related to long URLs.
 
+
+\subsection{Help with \LaTeX}
+\textbf{AI tool:} Copilot\\
+\textbf{Developer:} Microsoft\\
+\textbf{Prompt:} How do you write the normal distribution simbol in latex?\\
+\textbf{Answer:}
+In LaTeX, the normal distribution is typically written using the calligraphic N:
+\begin{lstlisting}
+\mathcal{N}(\mu, \sigma^2)
+\end{lstlisting}
+which renders as:
+\begin{equation*}
+\mathcal{N}(\mu, \sigma^2)
+\end{equation*}
+For example, if a random variable X follows a standard normal distribution:
+\begin{lstlisting}
+X \sim \mathcal{N}(0,1)
+\end{lstlisting}
+renders as:
+\begin{equation*}
+X \sim \mathcal{N}(0,1)
+\end{equation*}
+Here:
+\begin{itemize}
+  \item \texttt{\textbackslash mathcal\{N\}} gives the normal distribution symbol $\mathcal{N}$.
+  \item \texttt{\textbackslash sim} means "is distributed as".
+  \item The parameters are typically mean $\mu$ and variance $\sigma^2$.
+\end{itemize}
+\textbf{Use:} In section \ref{sec:section3} to answer some of the theoretical questions.
+
+
+\subsection{Help with mathematical plot labels in R Sweave}
+\textbf{AI tool:} Copilot\\
+\textbf{Developer:} Microsoft\\
+\textbf{Prompt:} how do you write a mathematical expression in the label of a plot for R sweave?\\
+\textbf{Answer:}
+In R Sweave (or regular R plotting), you can write mathematical expressions in plot labels using the \texttt{expression()} function.\\
+For example:
+\begin{lstlisting}
+plot(x, y,
+ 	xlab = expression(mu),
+ 	ylab = expression(sigma^2))
+\end{lstlisting}
+This will display:
+\begin{itemize}
+  \item ($\mu$) on the x-axis
+  \item ($\sigma^2$) on the y-axis
+\end{itemize}
+Some common examples:
+\begin{lstlisting}
+# Normal distribution
+title(main = expression(X %~% N(mu, sigma^2)))
+# Greek letters
+xlab = expression(alpha)
+ylab = expression(beta)
+# Subscripts
+xlab = expression(x[i])
+# Superscripts
+ylab = expression(x^2)
+# Fractions
+xlab = expression(frac(a, b))
+# Square roots
+ylab = expression(sqrt(x))
+# Multiple symbols
+main = expression(hat(theta) == frac(sum(x[i]), n))
+\end{lstlisting}
+If you tell me the exact mathematical expression you want in the plot label, I can give the precise R syntax.\\
+\textbf{Use:} This function was used to make the labels in Figure~\ref{fig:fig_3} in order to use the correct notation for the units of each concentration.
+
+
+
 \subsection{Critical reflection}
 
 The use of artificial intelligence technologies has served as a helpful support tool throughout the project. Specifically, it has allowed us to expedite the initial stages by providing a starting LaTeX code. Furthermore, it has helped resolve questions regarding both the layout and the compilation of the LaTeX document. That said, most of the code required modifications, either to tailor it to our specific project or because it contained errors such as numbering manually the sections.\\
