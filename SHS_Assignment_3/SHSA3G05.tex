@@ -769,6 +769,546 @@ where:
 
 \section{Use of artificial intelligence (AI) technologies}
 \label{sec:section4}
+\subsection{Instructions}
+
+For the completion of this assignment, restricted use of Artificial Intelligence (AI) technologies is permitted. Specifically, the use of AI is allowed exclusively for the following tasks:
+
+\begin{itemize}
+    \item Literature or information search
+    \item Linguistic proofreading and/or translation of text
+    \item Help with \LaTeX{} code
+    \item Review of R code that has been previously created by the students without the use of AI
+\end{itemize}
+
+\begin{enumerate}
+    \item Clearly and thoroughly identify which contents and results presented in this work have been generated using AI. For each of these contents and results, specify:
+    \begin{itemize}
+        \item Identification of the content (e.g., table, figure, R chunk, interpretation, summarization, translation, etc.)
+        \item Name and version of the AI
+        \item Prompt (question or questions asked to the AI)
+    \end{itemize}
+
+    \item Write a detailed critical reflection on how the use of the AI tools for this assignment has influenced both the process and the final outcome of the activity.
+\end{enumerate}
+
+Lack of transparency regarding the use of AI in this assignment will be considered academic misconduct and may result in a partial or total penalty on the grade for this activity, or more severe sanctions in serious cases.
+
+All authors (i.e., signatories) of this work share equal responsibility for its content and for the methods used to obtain the results.
+
+In general, committing any irregularity in any assessment activity (academic fraud, plagiarism, or improper use of AI, unless explicitly authorized in the course syllabus) that could lead to a significant change in the grade will result in a score of 0 for that assessment. Independent of this, a disciplinary procedure may be initiated against any student committing such irregularities.
+
+\subsection{Translation of images to LaTeX}
+\textbf{AI tool:} ChatGPT-6\\
+\textbf{Developer:} OpenAI\\
+\textbf{Prompt:} Generate the latex/Rnw code to reproduce this document. I'll use it as my base for my Rnw project. Reproduce exactly what is in the images (colors, code blocks, footnotes, ...) \\
+\begin{figure}[H]
+  \centering
+
+  \begin{minipage}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figure/capt_1.png}
+    \caption{Image 1 of the assignment statement given to ChatGPT to translate into \LaTeX{}.}
+    \label{fig:fig_ai1}
+  \end{minipage}
+  \hfill
+  \begin{minipage}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figure/capt_2.png}
+    \caption{Image 2 of the assignment statement given to ChatGPT to translate into \LaTeX{}.}
+    \label{fig:fig_ai2}
+  \end{minipage}
+\end{figure}
+
+\textbf{Answer:}
+I've created the .Rnw file reproducing the two pages, including:\\
+- Section numbering and heading hierarchy.\\
+- Serif typography and compact academic formatting.\\
+- Blue hyperlinks.\\
+- Footnotes and their superscript references.\\
+- Numbered lists and mathematical notation.\\
+- Grey R-code blocks with syntax highlighting.\\
+- The regression equation with its equation number.\\
+- A manual page break matching the original document's structure.\\
+Download the Rnw source file.\\
+\begin{lstlisting}
+head_circumference_assignment.Rnw
+\end{lstlisting}
+
+\textbf{How to compile:}\\
+In RStudio, open the .Rnw file and use Compile PDF. Alternatively, run:
+\begin{lstlisting}
+install.packages("knitr")
+knitr::knit2pdf("head_circumference_assignment.Rnw")
+\end{lstlisting}
+\textbf{Note:} The document is a faithful LaTeX recreation of the supplied screenshots. Minor differences in font rendering and page breaks may occur depending on your LaTeX installation. The original wording and examples have been retained, including the R code hints.\\
+
+\textbf{Use:} Some minor formatting adjustments were made to this code to more closely match the original problem statement. This was used to reproduce the original assignment on sections \ref{sec:introduction} and \ref{sec:section2}, and used as starting point for the current document. The AI-generated file can be found attached within the delivered zip folder under the name \texttt{head\_circumference\_assignment.Rnw}.
+
+\subsection{Translation of images to LaTeX - Continuation}
+\textbf{AI tool:} ChatGPT-6\\
+\textbf{Developer:} OpenAI\\
+\textbf{Prompt:} Translate these images into LaTeX.
+\begin{figure}[H]
+  \centering
+
+  \begin{minipage}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figure/capt_3.png}
+    \caption{Image 3 of the assignment statement given to ChatGPT to translate into \LaTeX{}.}
+    \label{fig:fig_ai3}
+  \end{minipage}
+  \hfill
+  \begin{minipage}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figure/capt_4.png}
+    \caption{Image 4 of the assignment statement given to ChatGPT to translate into \LaTeX{}.}
+    \label{fig:fig_ai4}
+  \end{minipage}
+\end{figure}
+
+\textbf{Answer:}
+Below is the LaTeX transcription of both images, preserving the original section numbering, mathematical notation, bullet points, instructions, and R code examples.\\
+Copy the following code into your .tex file. It is structured as a standalone LaTeX document.\\
+
+\begin{lstlisting}
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{geometry}
+
+\geometry{margin=2.5cm}
+
+% R code formatting
+\lstdefinestyle{Rstyle}{
+    language=R,
+    basicstyle=\ttfamily\small,
+    backgroundcolor=\color{gray!10},
+    frame=single,
+    breaklines=true,
+    columns=fullflexible,
+    showstringspaces=false
+}
+
+\begin{document}
+
+\subsection*{2.3.1 \quad Model fitting}
+
+\begin{enumerate}
+    \item For each sex, fit model (1) using the R package
+    \texttt{tlm}. Explain how do you decide the setting of the
+    arguments in the \texttt{tlm()} function.
+
+    \textbf{Show here your R code.}
+
+    \item Create Figure 2 showing the fitted model in the original
+    space of the variables, including the observations. Figure 2
+    must include two plots: one on the left for girls and another
+    on the right for boys. Figure 2 must include a detailed
+    caption. Comment the most relevant aspects you consider
+    (maximum 100 words).
+
+    \textbf{Show here your R code.}
+\end{enumerate}
+
+\subsection*{2.4 \quad Results}
+
+According to the modeling results, write a paragraph (maximum
+100 words) summarizing (including both point estimate and 95\%
+confidence intervals) the results for the relationship between
+head circumference and age. Choose additive, relative or
+percent changes properly. Indicate units and measures
+(i.e., mean, median, \ldots). The text should be easily
+understood by an investigator without advanced training in
+statistics.
+
+\section*{3 \quad Modeling PM$_{10}$ with SO$_2$ in an air
+pollution data set}
+
+In this second data analysis problem, our aim is to model and
+interpret the relationship between the daily maximum PM$_{10}$
+level and the daily maximum SO$_2$ level, adjusting for the
+season (summer/winter). Specifically, we are interested in
+fitting a regression model to explain PM$_{10}$ level with
+SO$_2$ level and the season indicator.
+
+\subsection*{3.1 \quad Data}
+
+You will work with the data set ap, stored in the
+\texttt{ap.RData} file. The \textit{data.frame} ap is a clean
+version of the raw data\footnote{An air pollution data set on
+air pollution from Leeds (U.K.) city centre, collected from
+1994 to 1998.} on air pollution from Leeds (U.K.) city centre,
+collected from 1994 to 1998. The ap data set includes the
+following variables:
+
+\begin{itemize}
+    \item \texttt{O3}: Daily maximum ozone in ppb
+    (parts per billion).
+
+    \item \texttt{NO2}: Daily maximum NO$_2$ in ppb.
+
+    \item \texttt{NO}: Daily maximum NO in ppb.
+
+    \item \texttt{SO2}: Daily maximum SO$_2$ in ppb.
+
+    \item \texttt{PM10}: Daily maximum PM$_{10}$ in
+    $\mu$g/m$^3$.
+
+    \item \texttt{season}: A factor with levels summer
+    (for observations that correspond to the months of
+    April to July inclusive) and winter (for observations
+    that correspond to the months of November to February
+    inclusive).
+\end{itemize}
+
+Data can be loaded with
+\begin{verbatim}
+load("ap.RData")
+\end{verbatim}
+
+
+\end{document}
+
+\end{lstlisting}
+Add the following continuation before \\end{document} in the code above:
+\begin{lstlisting}
+\subsection*{3.2 \quad Data visualization}
+
+In this section, you will graphically explore the relationship
+between PM$_{10}$ and SO$_2$ levels, taking into account the
+season indicator. First, you will create and show a figure and
+then, you will be asked for an interpretation.
+
+\subsubsection*{3.2.1 \quad Plot design}
+
+Create a graphical visualization of the data, named Figure 3,
+as follows:
+
+\begin{enumerate}
+    \item Figure 3 must include two plots, one of them on the
+    left and another on the right.
+
+    \textbf{Hint:} Use \texttt{par(mfrow = c(1, 2), ...)}.
+
+    \item Both plots must represent SO$_2$ levels (in ppb)
+    in the horizontal axis and PM$_{10}$ levels (in
+    $\mu$g/m$^3$) in the vertical axis.
+
+    \item In each of the two plots, represent data for the
+    two seasons together, using different colors and symbols
+    to distinguish seasons. Include a legend in the plot to
+    identify seasons.
+
+    \item The plot on the right must represent both SO$_2$
+    and PM$_{10}$ levels in logarithmic scale but their
+    labels values must be shown in the natural scale
+    (i.e. in ppb and $\mu$g/m$^3$, respectively, instead
+    of logarithm of ppb and logarithm of $\mu$g/m$^3$,
+    which would not make sense).
+
+    \textbf{Hint:} Use \texttt{plot(log = "xy", ...)}.
+
+    \item For the right plot, both horizontal and vertical
+    axes must show labels values in geometric progression
+    of ratio 2 (e.g., 1, 2, 4, 8, \ldots). Your code
+    should not depend on data values (e.g., if values of
+    PM$_{10}$ or SO$_2$ in the data set change, axes
+    labels values should update automatically).
+
+    \textbf{Hint:} Use, if needed,
+
+    \begin{verbatim}
+> # you need to fill in "..." with convenient values and/or
+> # argument = value
+> plot(..., ylim = ..., xaxt = "n", yaxt = "n")
+> axis(1, at = ...)
+> axis(2, at = ...)
+    \end{verbatim}
+
+    \item Figure 3 must show a single title shared by the
+    two plots, instead of a main for each plot.
+
+    \textbf{Hint:} Use
+
+    \begin{verbatim}
+> # you need to fill in "..." with convenient values and/or
+> # argument = value
+> par(mfrow = c(1, 2), oma = c(0, 0, ...))
+> plot(..., main = "", ...) # left plot
+> plot(..., main = "", ...) # right plot
+> title(..., outer = TRUE, line = ...)
+    \end{verbatim}
+
+    \item Figure 3 must include a detailed caption.
+\end{enumerate}
+
+\textbf{Show here your R code to create Figure 3.}
+
+\end{document}
+
+\end{lstlisting}
+Note: In the first code block, the footnote should be written as follows to reproduce the URL shown in the original image:
+\begin{lstlisting}
+\footnote{\url{https://vincentarelbundock.github.io/Rdatasets/doc/texmex/summer.html}}
+\end{lstlisting}
+The transcription preserves the original instructions and placeholders (...) rather than filling in the R code solutions.
+
+\textbf{Use:} Based on this base code, some minor formatting adjustments were made to more closely match the original problem statement. Artificial intelligence was used to translate the problem statements into LaTeX.
+
+
+\subsection{Assistance with R code - data loading}
+\textbf{AI tool:} ChatGPT-6\\
+\textbf{Developer:} OpenAI\\
+\textbf{Prompt:}
+\begin{lstlisting}
+girls <- (read_xlsx("data/hcfa-girls-0-5-zscores.xlsx")) 
+boys <- (read_xlsx("data/hcfa-boys-0-5-zscores.xlsx") 
+df <- data.frame(age=girls$age, head.girls=girls$M, head.boys=boys$M) 
+df <- df[df$age!=0, ] 
+head(df) 
+\end{lstlisting}
+Com puc solucionar que els dos dataframes no tenguin les mateixes edats??
+
+\textbf{Answer:}
+El problema és que estàs creant el data.frame() directament amb les columnes dels dos fitxers, però si tenen longituds diferents, R no les pot combinar correctament.
+La millor solució és fer servir \texttt{merge()} o \texttt{dplyr::full\_join()}, fent servir l'edat (age) com a variable comuna.\\
+\textbf{Opció 1. Amb \texttt{merge()} (base R)}
+\begin{lstlisting}
+girls <- read_xlsx("data/hcfa-girls-0-5-zscores.xlsx")
+boys <- read_xlsx("data/hcfa-boys-0-5-zscores.xlsx")
+df <- merge(
+  girls[, c("age", "M")],
+  boys[, c("age", "M")],
+  by = "age",
+  all = TRUE,
+  suffixes = c(".girls", ".boys")
+)
+df <- df[df$age != 0, ]
+head(df)
+\end{lstlisting}
+- by = "age": combina les dades segons l'edat.\\
+- all = TRUE: conserva totes les edats dels dos dataframes.\\
+- suffixes: diferencia les columnes de nenes i nens.\\
+- Quan una edat només existeix en un dels dos fitxers, l'altra columna tindrà un NA.\\
+\textbf{Opció 2. Amb dplyr}
+\begin{lstlisting}
+library(dplyr)
+df <- full_join(
+  girls %>% select(age, head.girls = M),
+  boys %>% select(age, head.boys = M),
+  by = "age"
+)
+df <- filter(df, age != 0)
+\end{lstlisting}
+\textbf{Quina et recomano?}\\
+Et recomano \texttt{full\_join()} perquè és molt clar i pràctic.\\
+Important: Si només vols les edats que apareixen als dos fitxers, utilitza \texttt{inner\_join()} en lloc de \texttt{full\_join()}. Així podràs tenir les dades de perímetre cranial de nenes i nens alineades per edat, encara que els fitxers originals tenguin edats diferents.
+
+\textbf{Use:} Our original code fulfilled the purpose of the exercise (creating the dataframe), but it assumed that both files contained exactly the same ages. The AI was asked to modify the code to account for cases where the files might differ in terms of age, without compromising data accuracy. For instance, if one file lacked records for a specific age while the other included them, an 'NA' would be inserted for the missing age entry.
+
+\subsection{Assistance with R code - axis adjustment}
+\textbf{AI tool:} ChatGPT-6\\
+\textbf{Developer:} OpenAI\\
+\textbf{Prompt:}
+Tinc un codi de Rnw que genera uns gràfics: 
+\begin{lstlisting}
+# Data for the plots
+age <- df$age
+boys <- df$head.boys
+girls <- df$head.girls
+
+# Vertical axis shared by both plots
+# Vertical axis shared by both plots
+yticks <- pretty(c(girls, boys)) # "round" tick values covering the IRR range
+ylims <- range(c(yticks, girls, boys))# limits that include all ticks and data
+xticks_left <- pretty(age)
+xlims <- range(age)
+
+# Layout, two plots side by side, with outer margin on top for the title
+par(mfrow = c(1, 2), oma = c(0, 0, 3, 0))
+
+# Left plot: natural scale
+# xaxt = "n" and yaxt = "n" suppress the default axes, which are drawn
+# manually below with the desired labels and ticks
+plot(age, boys, col = "blue", type = "o", pch = 16, xlab = "Age (months)", ylim = ylims, ylab = "head circumference", main = "Natural scale", xaxt = "n", yaxt = "n")
+
+lines(age, girls, type = "o", pch = 17, col = "red")
+axis(1, at = age, labels = age)       # horizontal axis: age groups
+axis(2, at = yticks, labels = yticks, las = 1) # vertical axis: same ticks in both plots
+legend("topleft",
+       legend = c("Girls", "Boys"),
+       col = c("red", "blue"),
+       pch = c(17, 16),
+       lty = 1)
+
+
+# Right plot: logarithmic scale on the horizontal axis
+# log = "x" plots the age in log scale, xlim and the tick labels are given in
+# the natural scale, so the labels show the age in months, not their logarithms
+plot(age, boys, col = "blue", type = "o", pch = 16, log = "x", xlab = "Age (months)", ylim = ylims, ylab = "Head circumference (logaritmical)", main = "Logarithmic scale", xaxt = "n", yaxt = "n")
+lines(age, girls, type = "o", pch = 17, col = "red")
+
+axis(1, at = age, labels = age)
+axis(2, at = yticks, labels = yticks, las = 1)
+
+legend("topleft",
+       legend = c("Girls", "Boys"),
+       col = c("red", "blue"),
+       pch = c(17, 16),
+       lty = 1)
+
+# Title shared by both plots
+title(main = "TITLE",
+      outer = TRUE, line = 1)
+\end{lstlisting}
+Necessit que aquest codi compleixi uns requisits sobre els eixos horitzontals, ja que sobre els verticals ja els compleix.\\
+"For the sake of comparability, both plots must show the same labels values for the vertical axis.
+For the horizontal axis, left plot must show labels values in arithmetic progression (e.g., 0, 10, 20,
+30, . . . ), while right plot must show labels values in geometric progression of ratio 2 (e.g., 1, 2, 4,
+8, . . . ). Your code should not depend on data values (e.g., if values of head circumference or age in
+the data set change, axes labels values should update automatically). 
+Hint: Use, if needed,
+\begin{lstlisting}
+# you need to fill in "..." with convenient values and/or argument = value
+plot(..., ylim = ..., xaxt = "n", yaxt = "n")
+axis(1, at = ...)
+axis(2, at = ...)
+\end{lstlisting}"
+
+Crec que per l'eix horitzontal logaritmic he de fer una progressió de potencies de 2 entre els limits de les dades que tinc a xlims. Algo semblant a
+\begin{verbatim}
+xticks_right <- 2^(0:log2(xlims[2]))
+\end{verbatim} però que s’arrodoneixi a les dades reals. Com ho puc fer?
+
+\textbf{Answer:}
+Sí! La teva intuïció és correcta: per al gràfic de la dreta necessites generar una progressió de potències de 2 que estigui compresa dins dels límits de les dades (xlims).\\
+
+\textbf{1. Definir els valors dels ticks horitzontals}
+Per al gràfic de l'esquerra, vols una progressió aritmètica. Pots utilitzar pretty():
+\begin{lstlisting}
+xticks_left <- pretty(xlims)
+\end{lstlisting}
+Per al gràfic de la dreta, vols una progressió geomètrica de raó 2:
+\begin{lstlisting}
+xticks_right <- 2^(ceiling(log2(xlims[1])):floor(log2(xlims[2])))
+\end{lstlisting}
+Això genera automàticament les potències de 2 que estan dins dels límits de les dades. Per exemple, si:
+\begin{lstlisting}
+xlims <- c(1, 35)
+\end{lstlisting}
+Obtindràs:
+\begin{lstlisting}
+xticks_right
+# 1 2 4 8 16 32
+\end{lstlisting}
+
+\textbf{2. Modificar els gràfics}
+Només has de modificar les instruccions axis(1, ...) de cada gràfic.
+Gràfic de l'esquerra:
+\begin{lstlisting}
+plot(age, boys, col = "blue", type = "o", pch = 16,
+     xlab = "Age (months)",
+     ylim = ylims, xlim = xlims,
+     ylab = "head circumference",
+     main = "Natural scale", xaxt = "n", yaxt = "n")
+
+lines(age, girls, type = "o", pch = 17, col = "red")
+
+axis(1, at = xticks_left)
+axis(2, at = yticks, labels = yticks, las = 1)
+\end{lstlisting}
+Gràfic de la dreta:
+\begin{lstlisting}
+plot(age, boys, col = "blue", type = "o", pch = 16,
+     log = "x",
+     xlab = "Age (months)",
+     ylim = ylims, xlim = xlims,
+     ylab = "Head circumference (logarithmical)",
+     main = "Logarithmic scale", xaxt = "n", yaxt = "n")
+
+lines(age, girls, type = "o", pch = 17, col = "red")
+
+axis(1, at = xticks_right, labels = xticks_right)
+axis(2, at = yticks, labels = yticks, las = 1)
+\end{lstlisting}
+\textbf{3. Codi resumit dels ticks}
+La part més important que has d'afegir al teu codi original és:
+\begin{lstlisting}
+xlims <- range(age)
+# Arithmetic progression for the left plot
+xticks_left <- pretty(xlims)
+# Geometric progression (ratio 2) for the right plot
+xticks_right <- 2^(ceiling(log2(xlims[1])):floor(log2(xlims[2])))
+\end{lstlisting}
+Per què funciona?
+- \texttt{log2(xlims[1])} calcula l'exponent de 2 corresponent al límit inferior.\\
+- \texttt{ceiling()} arrodoneix cap amunt per obtenir la primera potència dins del rang.\\
+- \texttt{log2(xlims[2])} calcula l'exponent del límit superior.\\
+- floor() arrodoneix cap avall per obtenir l'última potència dins del rang.\\
+Així, els dos gràfics actualitzen automàticament els seus eixos horitzontals quan canvien les dades, mantenint les progressions que et demanen.\\
+
+\textbf{Use:} The code for the graph was based on the code for a similar graph from the previous assignment and modified to meet the requirements of this project. We had an idea regarding the implementation of a geometric progression for the horizontal axis labels, which needed to be adjusted to fit the data. We asked the AI to adapt our concept using appropriate built-in R functions, such as `ceiling()`. The specific line of code provided was reviewed and used to adjust the axis labels in Figure \ref{fig:fig_1}.
+
+\subsection{Fix \LaTeX  errors}
+\textbf{AI tool:} ChatGPT-6\\
+\textbf{Developer:} OpenAI\\
+\textbf{Prompt:} Help me fix this issue.
+\begin{figure}[H]
+  \centering
+    \includegraphics[width=\textwidth]{figure/capt_5.jpeg}
+    \caption{Image given to ChatGPT as context and containing the error message}
+    \label{fig:fig_ai5}
+\end{figure}
+
+\textbf{Answer:}
+The message at the bottom of RStudio is:
+\begin{lstlisting}
+Overfull \hbox (8.09705pt too wide) in paragraph at lines 390--391
+\end{lstlisting}
+This is a LaTeX warning, not a compilation error. It means that some text in your bibliography extends approximately 8 points beyond the right margin.\\
+In your screenshot, the likely cause is the long DOI URL in reference 1:\\
+
+\begin{lstlisting}
+\url{https://doi.org/10.1097/EDE.0000000000000247}
+\end{lstlisting}
+
+\textbf{Solution 1 (recommended)}\\
+Add this package to your LaTeX preamble:
+\begin{lstlisting}
+\usepackage{xurl}
+\end{lstlisting}
+Keep your existing:
+\begin{lstlisting}
+\usepackage{hyperref}
+\end{lstlisting}
+This allows LaTeX to break long URLs across lines.\\
+\textbf{Solution 2}\\
+If the warning persists, add the following to your preamble:
+\begin{lstlisting}
+\emergencystretch=2em
+\end{lstlisting}
+\textbf{Important}
+You do not necessarily need to change your bibliography. Your document may already compile correctly despite this warning.\\
+My recommendation: Try Solution 1 first, then click Compile PDF again in RStudio.
+
+\textbf{Use:} Based on this response, we resolved the warning using the first proposed solution. Artificial intelligence was used to identify and solve the LaTeX compilation warning related to long URLs.
+
+\subsection{Critical reflection}
+
+The use of artificial intelligence technologies has served as a helpful support tool throughout the project. Specifically, it has allowed us to expedite the initial stages by providing a starting LaTeX code. Furthermore, it has helped resolve questions regarding both the layout and the compilation of the LaTeX document. That said, most of the code required modifications, either to tailor it to our specific project or because it contained errors such as numbering manually the sections.\\
+
+Additionally, since our primary programming environment is Python rather than R, we encountered some specific questions regarding built-in functions. AI tools helped us address these issues and facilitated the transition between the two languages. Nevertheless, throughout the course, we have continued to learn, and we are becoming less and less dependent on AI tools to translate our code into R or to correct it. Having access to our previous work (Assignments 1 and 2) has allowed us to reuse portions of the code or the LaTeX layout—such as the formatting for inserting images or code blocks—particularly in the section dedicated to AI.\\
+
+In short, AI has enabled us to focus on the project's content by assisting with technical details and formatting. Nevertheless, it remained necessary to critically review all answers, both to avoid errors and to ensure learning throughout the process. At no point has AI replaced critical thinking or the learning process.
+
+
 
 \section*{References}
 \label{sec:references}
