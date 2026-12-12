@@ -281,45 +281,7 @@ Create a graphical visualization of the data, named Figure \ref{fig:fig_1}, as f
 \label{sec:subsubsec2.2.2}
 
 Explain (maximum 60 words) how Figure \ref{fig:fig_1} can help in assuming an appropriate functional relationship between head circumference and age.
-\begin{knitrout}\footnotesize
-\definecolor{shadecolor}{rgb}{0.969, 0.969, 0.969}\color{fgcolor}\begin{kframe}
-\begin{alltt}
-\hldef{> }  \hldef{trend} \hlkwb{<-} \hlkwa{if} \hldef{(}\hlkwd{all}\hldef{(}\hlkwd{diff}\hldef{(df}\hlopt{$}\hldef{head.boys)} \hlopt{<} \hlnum{0}\hldef{)} \hlopt{&} \hlkwd{all}\hldef{(}\hlkwd{diff}\hldef{(df}\hlopt{$}\hldef{head.girls)} \hlopt{<} \hlnum{0}\hldef{)) \{}
-\hldef{+ }  \hlsng{" decreasing"} \hlcom{# strictly decreasing}
-\hldef{+ }\hldef{\}} \hlkwa{else if} \hldef{(}\hlkwd{all}\hldef{(}\hlkwd{diff}\hldef{(df}\hlopt{$}\hldef{head.boys)} \hlopt{>} \hlnum{0}\hldef{)} \hlopt{&} \hlkwd{all}\hldef{(}\hlkwd{diff}\hldef{(df}\hlopt{$}\hldef{head.girls)} \hlopt{>} \hlnum{0}\hldef{)) \{}
-\hldef{+ }  \hlsng{"n increasing"}                        \hlcom{# strictly increasing}
-\hldef{+ }\hldef{\}} \hlkwa{else} \hldef{\{}
-\hldef{+ }  \hlsng{" non stable"}  \hlcom{# neither}
-\hldef{+ }\hldef{\}}
-\hldef{> }
-\hldef{> }  \hldef{stabilization} \hlkwb{<-} \hlkwa{if} \hldef{(}\hlkwd{all}\hldef{(}\hlkwd{diff}\hldef{(}\hlkwd{diff}\hldef{(df}\hlopt{$}\hldef{head.boys))} \hlopt{<} \hlnum{0}\hldef{)} \hlopt{&} \hlkwd{all}\hldef{(}\hlkwd{diff}\hldef{(}\hlkwd{diff}\hldef{(df}\hlopt{$}\hldef{head.girls))} \hlopt{<} \hlnum{0}\hldef{)) \{}
-\hldef{+ }  \hlsng{" that gradually stabilizes"} \hlcom{# strictly decreasing}
-\hldef{+ }\hldef{\}} \hlkwa{else if} \hldef{(}\hlkwd{all}\hldef{(}\hlkwd{diff}\hldef{(}\hlkwd{diff}\hldef{(df}\hlopt{$}\hldef{head.boys))} \hlopt{>} \hlnum{0}\hldef{)} \hlopt{&} \hlkwd{all}\hldef{(}\hlkwd{diff}\hldef{(}\hlkwd{diff}\hldef{(df}\hlopt{$}\hldef{head.girls))} \hlopt{>} \hlnum{0}\hldef{)) \{}
-\hldef{+ }  \hlsng{" that gradually accelerates"}                        \hlcom{# strictly increasing}
-\hldef{+ }\hldef{\}} \hlkwa{else} \hldef{\{}
-\hldef{+ }  \hlsng{""}  \hlcom{# neither}
-\hldef{+ }\hldef{\}}
-\hldef{> }  
-\hldef{> }  \hldef{log_age} \hlkwb{<-} \hlkwd{log}\hldef{(}\hlkwd{ifelse}\hldef{(df}\hlopt{$}\hldef{age} \hlopt{==} \hlnum{0}\hldef{,} \hlnum{1e-5}\hldef{, df}\hlopt{$}\hldef{age))}
-\hldef{> }  \hldef{r2_boys} \hlkwb{<-} \hlkwd{cor}\hldef{(log_age, df}\hlopt{$}\hldef{head.boys)}\hlopt{^}\hlnum{2}
-\hldef{> }  \hldef{r2_girls} \hlkwb{<-} \hlkwd{cor}\hldef{(log_age, df}\hlopt{$}\hldef{head.girls)}\hlopt{^}\hlnum{2}
-\hldef{> }
-\hldef{> }  \hldef{is_log_linear} \hlkwb{<-} \hldef{(r2_boys} \hlopt{>} \hlnum{0.90}\hldef{)} \hlopt{&} \hldef{(r2_girls} \hlopt{>} \hlnum{0.90}\hldef{)}
-\hldef{> }  \hldef{log_line} \hlkwb{<-} \hlkwa{if}\hldef{(is_log_linear} \hlopt{&} \hldef{trend} \hlopt{==} \hlsng{"n increasing"}\hldef{)\{}
-\hldef{+ }    \hlsng{"more closely resembles an upward-sloping straight line."}
-\hldef{+ }  \hldef{\}} \hlkwa{else if}\hldef{(is_log_linear} \hlopt{&} \hldef{trend} \hlopt{==} \hlsng{"decreasing"}\hldef{)\{}
-\hldef{+ }    \hlsng{"more closely resembles a downward-sloping straight line."}
-\hldef{+ }  \hldef{\}} \hlkwa{else}\hldef{\{}
-\hldef{+ }    \hlsng{"does not provide useful information."}
-\hldef{+ }  \hldef{\}}
-\hldef{> }  
-\hldef{> }  \hldef{conclusion} \hlkwb{<-} \hlkwa{if}\hldef{(is_log_linear) \{}
-\hldef{+ }    \hlsng{"This suggests a potential logarithmic relationship between head circumference and age
-    which serves as the basis for the following section."}
-\hldef{+ }  \hldef{\}} \hlkwa{else} \hldef{\{}\hlsng{""}\hldef{\}}
-\end{alltt}
-\end{kframe}
-\end{knitrout}
+
 
 Figure \ref{fig:fig_1} shows an increasing relationship between head circumference and age that gradually stabilizes. When the age is plotted on a logarithmic scale, the result more closely resembles an upward-sloping straight line. This suggests a potential logarithmic relationship between head circumference and age
     which serves as the basis for the following section.
@@ -481,36 +443,7 @@ The arguments used to generate the plots in Figure~\ref{fig:plot_model_fitting} 
 
 \end{knitrout}
 
-\begin{knitrout}\footnotesize
-\definecolor{shadecolor}{rgb}{0.969, 0.969, 0.969}\color{fgcolor}\begin{kframe}
-\begin{alltt}
-\hldef{> }\hlcom{# Extract age range and formatted min/max head circumference values for both sexes}
-\hldef{> }\hldef{max_age}   \hlkwb{<-} \hlkwd{max}\hldef{(df}\hlopt{$}\hldef{age)}
-\hldef{> }\hldef{min_girls} \hlkwb{<-} \hlkwd{sprintf}\hldef{(}\hlsng{"%.1f"}\hldef{,} \hlkwd{min}\hldef{(df}\hlopt{$}\hldef{head.girls))}
-\hldef{> }\hldef{max_girls} \hlkwb{<-} \hlkwd{sprintf}\hldef{(}\hlsng{"%.1f"}\hldef{,} \hlkwd{max}\hldef{(df}\hlopt{$}\hldef{head.girls))}
-\hldef{> }\hldef{min_boys}  \hlkwb{<-} \hlkwd{sprintf}\hldef{(}\hlsng{"%.1f"}\hldef{,} \hlkwd{min}\hldef{(df}\hlopt{$}\hldef{head.boys))}
-\hldef{> }\hldef{max_boys}  \hlkwb{<-} \hlkwd{sprintf}\hldef{(}\hlsng{"%.1f"}\hldef{,} \hlkwd{max}\hldef{(df}\hlopt{$}\hldef{head.boys))}
-\hldef{> }
-\hldef{> }\hlcom{# Compute mean sex difference and dynamically determine the comparison descriptor}
-\hldef{> }\hldef{raw_diff}  \hlkwb{<-} \hlkwd{mean}\hldef{(df}\hlopt{$}\hldef{head.boys} \hlopt{-} \hldef{df}\hlopt{$}\hldef{head.girls)}
-\hldef{> }\hldef{diff_mean} \hlkwb{<-} \hlkwd{sprintf}\hldef{(}\hlsng{"%.2f"}\hldef{,} \hlkwd{abs}\hldef{(raw_diff))}
-\hldef{> }\hldef{sex_comp}  \hlkwb{<-} \hlkwd{ifelse}\hldef{(raw_diff} \hlopt{>=} \hlnum{0}\hldef{,} \hlsng{"higher"}\hldef{,} \hlsng{"lower"}\hldef{)}
-\hldef{> }
-\hldef{> }\hlcom{# Determine growth trend direction based on the estimated slope sign}
-\hldef{> }\hldef{slope_dir} \hlkwb{<-} \hlkwd{ifelse}\hldef{(}\hlkwd{coef}\hldef{(mod_boys}\hlopt{$}\hldef{model)[}\hlnum{2}\hldef{]} \hlopt{>} \hlnum{0}\hldef{,} \hlsng{"increase"}\hldef{,} \hlsng{"decrease"}\hldef{)}
-\hldef{> }
-\hldef{> }\hlcom{# Evaluate mean residuals in mid-range and upper-range ages to detect systematic deviations}
-\hldef{> }\hldef{mid_idx}   \hlkwb{<-} \hlkwd{which}\hldef{(df}\hlopt{$}\hldef{age} \hlopt{>} \hlkwd{quantile}\hldef{(df}\hlopt{$}\hldef{age,} \hlnum{0.1}\hldef{)} \hlopt{&} \hldef{df}\hlopt{$}\hldef{age} \hlopt{<} \hlkwd{quantile}\hldef{(df}\hlopt{$}\hldef{age,} \hlnum{0.6}\hldef{))}
-\hldef{> }\hldef{end_idx}   \hlkwb{<-} \hlkwd{which}\hldef{(df}\hlopt{$}\hldef{age} \hlopt{>} \hlkwd{quantile}\hldef{(df}\hlopt{$}\hldef{age,} \hlnum{0.85}\hldef{))}
-\hldef{> }\hldef{mid_res}   \hlkwb{<-} \hlkwd{mean}\hldef{(}\hlkwd{residuals}\hldef{(mod_boys}\hlopt{$}\hldef{model)[mid_idx])}
-\hldef{> }\hldef{end_res}   \hlkwb{<-} \hlkwd{mean}\hldef{(}\hlkwd{residuals}\hldef{(mod_boys}\hlopt{$}\hldef{model)[end_idx])}
-\hldef{> }
-\hldef{> }\hlcom{# Assign dynamic descriptors for model fit behavior}
-\hldef{> }\hldef{fit_mid} \hlkwb{<-} \hlkwd{ifelse}\hldef{(mid_res} \hlopt{>} \hlnum{0}\hldef{,} \hlsng{"underestimating"}\hldef{,} \hlsng{"overestimating"}\hldef{)}
-\hldef{> }\hldef{fit_end} \hlkwb{<-} \hlkwd{ifelse}\hldef{(end_res} \hlopt{>} \hlnum{0}\hldef{,} \hlsng{"underestimating"}\hldef{,} \hlsng{"overestimating"}\hldef{)}
-\end{alltt}
-\end{kframe}
-\end{knitrout}
+
 
 Figure~\ref{fig:plot_model_fitting} suggests a rapid increase in mean head circumference during the early months, followed by a progressive deceleration toward 60 months. Based on the fitted curves, boys appear to have higher values than girls across the observed age range (changing from 37.3 to 50.7~cm versus 36.5 to 49.9~cm, an average difference of 0.99~cm). Overall, the logarithmic models seem to capture the growth trend well with narrow 95\% confidence intervals, although minor systematic deviations are observed, slightly underestimating the data in early-to-mid infancy and overestimating them at older ages.
 
@@ -744,8 +677,8 @@ Create a graphical visualization of the data, named Figure 3, as follows:
 \hldef{> }
 \hldef{> }\hlkwd{points}\hldef{(ap}\hlopt{$}\hldef{SO2[ap}\hlopt{$}\hldef{season} \hlopt{==} \hlsng{"winter"}\hldef{], ap}\hlopt{$}\hldef{PM10[ap}\hlopt{$}\hldef{season} \hlopt{==} \hlsng{"winter"}\hldef{],}
 \hldef{+ }      \hlkwc{pch} \hldef{=} \hlnum{17}\hldef{,} \hlkwc{col} \hldef{=} \hlsng{"green"}\hldef{)}
-\hldef{> }\hlkwd{axis}\hldef{(}\hlnum{1}\hldef{,} \hlkwc{at} \hldef{= xticks_left,} \hlkwc{labels} \hldef{= xticks_left)}       \hlcom{# horizontal axis: SO2 levels}
-\hldef{> }\hlkwd{axis}\hldef{(}\hlnum{2}\hldef{,} \hlkwc{at} \hldef{= yticks_left,} \hlkwc{labels} \hldef{= yticks_left,} \hlkwc{las} \hldef{=} \hlnum{1}\hldef{)} \hlcom{# vertical axis: same ticks in both plots}
+\hldef{> }\hlkwd{axis}\hldef{(}\hlnum{1}\hldef{,} \hlkwc{at} \hldef{= xticks_left,} \hlkwc{labels} \hldef{= xticks_left)}
+\hldef{> }\hlkwd{axis}\hldef{(}\hlnum{2}\hldef{,} \hlkwc{at} \hldef{= yticks_left,} \hlkwc{labels} \hldef{= yticks_left,} \hlkwc{las} \hldef{=} \hlnum{1}\hldef{)}
 \hldef{> }\hlkwd{legend}\hldef{(}\hlsng{"topleft"}\hldef{,}
 \hldef{+ }       \hlkwc{legend} \hldef{=} \hlkwd{c}\hldef{(}\hlsng{"Summer"}\hldef{,} \hlsng{"Winter"}\hldef{),}
 \hldef{+ }       \hlkwc{col} \hldef{=} \hlkwd{c}\hldef{(}\hlsng{"orange"}\hldef{,} \hlsng{"green"}\hldef{),}
@@ -780,15 +713,18 @@ Create a graphical visualization of the data, named Figure 3, as follows:
 
 }
 
-\caption{PM$_{10}$ levels in $\mu$g/m$^{3}$ for summer (in yellow) and winter (in green) by SO$_2$ levels in ppb. Left: PM$_{10}$ levels by SO$_2$ levels in natural scale. Right: PM$_{10}$ levels by SO$_2$ levels in logarithmic scale, with labels in natural scale.}\label{fig:fig_3}
+\caption{Relationship between SO$_2$ and PM$_{10}$ concentrations by season. Summer observations are shown in orange and winter observations in green. The left panel displays PM$_{10}$ concentrations ($\mu$g/m$^{3}$) against SO$_2$ concentrations (ppb) on the original scale, while the right panel presents the same data on logarithmic scales for both variables, with axis labels reported on the natural scale.}\label{fig:fig_3}
 \end{figure}
 
 \end{knitrout}
 
 
 \subsubsection{Interpretation}
-Explain (maximum 60 words) how Figure 3 can help in assuming an appropriate functional relationship between PM$_{10}$ and SO$_2$ levels.
+Explain (maximum 60 words) how Figure~\ref{fig:fig_3} can help in assuming an appropriate functional relationship between PM$_{10}$ and SO$_2$ levels.
 
+
+
+Figure~\ref{fig:fig_3} suggests a positive association between SO$_2$ and PM$_{10}$ concentrations. While the relationship appears highly variable on the natural scale, it becomes more linear on the logarithmic scale. This indicates that applying logarithmic transformations to both variables may provide a more appropriate functional form and improve model fit.
 
 
 \subsection{Modeling}

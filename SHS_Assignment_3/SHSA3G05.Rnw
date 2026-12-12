@@ -224,7 +224,7 @@ title(main = "Head circumference for boys and girls by age",
 \label{sec:subsubsec2.2.2}
 
 Explain (maximum 60 words) how Figure \ref{fig:fig_1} can help in assuming an appropriate functional relationship between head circumference and age.
-<<fig1_interpretation>>=
+<<fig1_interpretation, echo=FALSE>>=
   trend <- if (all(diff(df$head.boys) < 0) & all(diff(df$head.girls) < 0)) {
   " decreasing" # strictly decreasing
 } else if (all(diff(df$head.boys) > 0) & all(diff(df$head.girls) > 0)) {
@@ -356,7 +356,7 @@ plot(mod_boys, type = "original", observed = TRUE, level = 0.95,
 title("Fitted Head Circumference Growth Models (1 to 60 months)", outer = TRUE)
 @
 
-<<stats_fig2>>=
+<<stats_fig2, echo=FALSE>>=
 # Extract age range and formatted min/max head circumference values for both sexes
 max_age   <- max(df$age)
 min_girls <- sprintf("%.1f", min(df$head.girls))
@@ -520,7 +520,7 @@ title(..., outer = TRUE, line = ...)
 
 \textbf{Show here your \R\ code to create Figure 3.}
 
-<<fig_3, fig.pos='H', fig.align='center', fig.width=10, fig.height=5, out.width='\\textwidth', fig.cap="PM$_{10}$ levels in $\\mu$g/m$^{3}$ for summer (in yellow) and winter (in green) by SO$_2$ levels in ppb. Left: PM$_{10}$ levels by SO$_2$ levels in natural scale. Right: PM$_{10}$ levels by SO$_2$ levels in logarithmic scale, with labels in natural scale.">>=
+<<fig_3, fig.pos='H', fig.align='center', fig.width=10, fig.height=5, out.width='\\textwidth', fig.cap="Relationship between SO$_2$ and PM$_{10}$ concentrations by season. Summer observations are shown in orange and winter observations in green. The left panel displays PM$_{10}$ concentrations ($\\mu$g/m$^{3}$) against SO$_2$ concentrations (ppb) on the original scale, while the right panel presents the same data on logarithmic scales for both variables, with axis labels reported on the natural scale.">>=
 
 # Vertical and horizontal axis
 yticks_left <- pretty(ap$PM10)
@@ -547,8 +547,8 @@ plot(ap$SO2[ap$season == "summer"], ap$PM10[ap$season == "summer"],
 
 points(ap$SO2[ap$season == "winter"], ap$PM10[ap$season == "winter"],
       pch = 17, col = "green")
-axis(1, at = xticks_left, labels = xticks_left)       # horizontal axis: SO2 levels
-axis(2, at = yticks_left, labels = yticks_left, las = 1) # vertical axis: same ticks in both plots
+axis(1, at = xticks_left, labels = xticks_left)       
+axis(2, at = yticks_left, labels = yticks_left, las = 1) 
 legend("topleft",
        legend = c("Summer", "Winter"),
        col = c("orange", "green"),
@@ -580,8 +580,40 @@ title(main = expression("Relationship between " * PM[10] * " and " * SO[2]),
 
 
 \subsubsection{Interpretation}
-Explain (maximum 60 words) how Figure 3 can help in assuming an appropriate functional relationship between PM$_{10}$ and SO$_2$ levels.
+Explain (maximum 60 words) how Figure~\ref{fig:fig_3} can help in assuming an appropriate functional relationship between PM$_{10}$ and SO$_2$ levels.
 
+<<interpretation_fig3, echo=FALSE>>=
+
+corr_norm <- cor(ap$SO2, ap$PM10)
+corr_log <- cor(log(ap$SO2), log(ap$PM10))
+
+if (corr_log > corr_norm){
+  relation <- "While the relationship appears highly variable on the natural scale, it becomes more linear on the logarithmic scale. This indicates that applying logarithmic transformations to both variables may provide a more appropriate functional form and improve model fit."
+  
+  if (corr_log > 0.1) {
+    association <- "a positive association"
+  } else if (corr_log < -0.1) {
+    association <- "a negative association"
+  } else {
+    association <- "no clear association"
+  }
+} else {
+  relation <- "The relationship appears similarly structured on both the natural and logarithmic scales, providing limited evidence that logarithmic transformations would substantially improve model fit."
+  
+  if (corr_norm > 0.1) {
+    association <- "a positive association"
+  } else if (corr_norm < -0.1) {
+    association <- "a negative association"
+  } else {
+    association <- "no clear association"
+  }
+}
+
+
+
+@ 
+
+Figure~\ref{fig:fig_3} suggests \Sexpr{association} between SO$_2$ and PM$_{10}$ concentrations. \Sexpr{relation}
 
 
 \subsection{Modeling}

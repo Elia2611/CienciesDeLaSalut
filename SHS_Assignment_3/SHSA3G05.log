@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.9.16)  12 DEC 2026 17:44
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.9.16)  12 DEC 2026 19:27
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -551,110 +551,101 @@ File: figure/fig_1-1.pdf Graphic file (type pdf)
 Package pdftex.def Info: figure/fig_1-1.pdf  used on input line 271.
 (pdftex.def)             Requested size: 455.24411pt x 227.62413pt.
  [3 <./figure/fig_1-1.pdf>]
-LaTeX Font Info:    Trying to load font information for OMS+cmtt on input line 
-287.
-
-(/usr/share/R/share/texmf/tex/latex/omscmtt.fd
-File: omscmtt.fd 
-)
-LaTeX Font Info:    Font shape `OMS/cmtt/m/n' in size <8> not available
-(Font)              Font shape `OMS/cmsy/m/n' tried instead on input line 287.
- [4]
 LaTeX Font Info:    Trying to load font information for TS1+cmtt on input line 
-363.
+325.
 
 (/usr/share/texlive/texmf-dist/tex/latex/base/ts1cmtt.fd
 File: ts1cmtt.fd 2023/04/13 v2.5m Standard LaTeX font definitions
-) [5{/usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-ts1.enc}]
-<figure/plot_model_fitting-1.pdf, id=190, 650.43pt x 325.215pt>
+) [4{/usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-ts1.enc}] [5]
+<figure/plot_model_fitting-1.pdf, id=191, 650.43pt x 325.215pt>
 File: figure/plot_model_fitting-1.pdf Graphic file (type pdf)
 <use figure/plot_model_fitting-1.pdf>
-Package pdftex.def Info: figure/plot_model_fitting-1.pdf  used on input line 47
-9.
+Package pdftex.def Info: figure/plot_model_fitting-1.pdf  used on input line 44
+1.
 (pdftex.def)             Requested size: 455.24411pt x 227.62909pt.
- [6] [7 <./figure/plot_model_fitting-1.pdf>] [8] [9] [10]
-<figure/fig_3-1.pdf, id=232, 722.7pt x 361.35pt>
+ [6 <./figure/plot_model_fitting-1.pdf>] [7] [8] [9]
+<figure/fig_3-1.pdf, id=227, 722.7pt x 361.35pt>
 File: figure/fig_3-1.pdf Graphic file (type pdf)
 <use figure/fig_3-1.pdf>
-Package pdftex.def Info: figure/fig_3-1.pdf  used on input line 779.
+Package pdftex.def Info: figure/fig_3-1.pdf  used on input line 712.
 (pdftex.def)             Requested size: 455.24411pt x 227.62413pt.
- [11 <./figure/fig_3-1.pdf>] [12] [13]
-<figure/capt_1.png, id=271, 201.75375pt x 298.11375pt>
+ [10 <./figure/fig_3-1.pdf>] [11] [12]
+<figure/capt_1.png, id=268, 201.75375pt x 298.11375pt>
 File: figure/capt_1.png Graphic file (type png)
 <use figure/capt_1.png>
-Package pdftex.def Info: figure/capt_1.png  used on input line 958.
+Package pdftex.def Info: figure/capt_1.png  used on input line 894.
 (pdftex.def)             Requested size: 218.51521pt x 322.88147pt.
-<figure/capt_2.png, id=273, 204.765pt x 304.13625pt>
+<figure/capt_2.png, id=270, 204.765pt x 304.13625pt>
 File: figure/capt_2.png Graphic file (type png)
 <use figure/capt_2.png>
-Package pdftex.def Info: figure/capt_2.png  used on input line 965.
+Package pdftex.def Info: figure/capt_2.png  used on input line 901.
 (pdftex.def)             Requested size: 218.51521pt x 324.57794pt.
 
-Underfull \hbox (badness 10000) in paragraph at lines 950--969
+Underfull \hbox (badness 10000) in paragraph at lines 886--905
 
  []
 
-[14]
-Underfull \hbox (badness 10000) in paragraph at lines 971--982
+[13]
+Underfull \hbox (badness 10000) in paragraph at lines 907--918
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 992--993
+Underfull \hbox (badness 10000) in paragraph at lines 928--929
 
  []
 
-[15 <./figure/capt_1.png> <./figure/capt_2.png>]
-<figure/capt_3.png, id=296, 231.11343pt x 337.26pt>
+[14 <./figure/capt_1.png> <./figure/capt_2.png>]
+<figure/capt_3.png, id=293, 231.11343pt x 337.26pt>
 File: figure/capt_3.png Graphic file (type png)
 <use figure/capt_3.png>
-Package pdftex.def Info: figure/capt_3.png  used on input line 1005.
+Package pdftex.def Info: figure/capt_3.png  used on input line 941.
 (pdftex.def)             Requested size: 218.51521pt x 318.87706pt.
-<figure/capt_4.png, id=297, 228.855pt x 344.78813pt>
+<figure/capt_4.png, id=294, 228.855pt x 344.78813pt>
 File: figure/capt_4.png Graphic file (type png)
 <use figure/capt_4.png>
-Package pdftex.def Info: figure/capt_4.png  used on input line 1012.
+Package pdftex.def Info: figure/capt_4.png  used on input line 948.
 (pdftex.def)             Requested size: 218.51521pt x 329.22513pt.
 
-Underfull \hbox (badness 10000) in paragraph at lines 1018--1021
+Underfull \hbox (badness 10000) in paragraph at lines 954--957
 
  []
 
-[16 <./figure/capt_3.png> <./figure/capt_4.png>] [17] [18] [19]
+[15 <./figure/capt_3.png> <./figure/capt_4.png>] [16] [17] [18]
 LaTeX Font Info:    Font shape `OT1/cmtt/bx/n' in size <10> not available
-(Font)              Font shape `OT1/cmtt/m/n' tried instead on input line 1231.
+(Font)              Font shape `OT1/cmtt/m/n' tried instead on input line 1167.
 
- [20] [21]
-Underfull \hbox (badness 10000) in paragraph at lines 1339--1341
-
- []
-
-[22]
-Underfull \hbox (badness 10000) in paragraph at lines 1399--1405
+ [19] [20]
+Underfull \hbox (badness 10000) in paragraph at lines 1275--1277
 
  []
 
-<figure/capt_5.jpeg, id=628, 964.60374pt x 565.11125pt>
+[21]
+Underfull \hbox (badness 10000) in paragraph at lines 1335--1341
+
+ []
+
+<figure/capt_5.jpeg, id=625, 964.60374pt x 565.11125pt>
 File: figure/capt_5.jpeg Graphic file (type jpg)
 <use figure/capt_5.jpeg>
-Package pdftex.def Info: figure/capt_5.jpeg  used on input line 1414.
+Package pdftex.def Info: figure/capt_5.jpeg  used on input line 1350.
 (pdftex.def)             Requested size: 455.24411pt x 266.69742pt.
 
-Underfull \hbox (badness 10000) in paragraph at lines 1424--1426
+Underfull \hbox (badness 10000) in paragraph at lines 1360--1362
 
  []
 
-[23 <./figure/capt_5.jpeg>]
-Underfull \hbox (badness 10000) in paragraph at lines 1454--1455
+[22 <./figure/capt_5.jpeg>]
+Underfull \hbox (badness 10000) in paragraph at lines 1390--1391
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1456--1457
+Underfull \hbox (badness 10000) in paragraph at lines 1392--1393
 
  []
 
-[24] (./SHSA3G05.aux)
+[23] (./SHSA3G05.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
@@ -663,10 +654,10 @@ Package rerunfilecheck Info: File `SHSA3G05.out' has not changed.
 (rerunfilecheck)             Checksum: ABB03541EE8B43512AC5DBBC773CAE5B;3846.
  ) 
 Here is how much of TeX's memory you used:
- 14570 strings out of 474222
- 223914 string characters out of 5748733
+ 14547 strings out of 474222
+ 223511 string characters out of 5748733
  2435975 words of memory out of 5000000
- 36218 multiletter control sequences out of 15000+600000
+ 36200 multiletter control sequences out of 15000+600000
  571940 words of font info for 90 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  75i,10n,79p,1006b,1966s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -689,17 +680,16 @@ ve/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/share/texlive/texmf
 nts/type1/public/amsfonts/cm/cmr9.pfb></usr/share/texlive/texmf-dist/fonts/type
 1/public/amsfonts/cm/cmssbx10.pfb></usr/share/texlive/texmf-dist/fonts/type1/pu
 blic/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/a
-msfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts
-/cm/cmti10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cm
-tt10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt8.pf
-b></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt9.pfb></usr
-/share/texmf/fonts/type1/public/cm-super/sfrm1000.pfb></usr/share/texmf/fonts/t
-ype1/public/cm-super/sftt0900.pfb></usr/share/texmf/fonts/type1/public/cm-super
-/sftt1000.pfb>
-Output written on SHSA3G05.pdf (25 pages, 1025947 bytes).
+msfonts/cm/cmti10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfont
+s/cm/cmtt10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/c
+mtt8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt9.pf
+b></usr/share/texmf/fonts/type1/public/cm-super/sfrm1000.pfb></usr/share/texmf/
+fonts/type1/public/cm-super/sftt0900.pfb></usr/share/texmf/fonts/type1/public/c
+m-super/sftt1000.pfb>
+Output written on SHSA3G05.pdf (24 pages, 1014947 bytes).
 PDF statistics:
- 863 PDF objects out of 1000 (max. 8388607)
- 757 compressed objects within 8 object streams
- 406 named destinations out of 1000 (max. 500000)
+ 855 PDF objects out of 1000 (max. 8388607)
+ 752 compressed objects within 8 object streams
+ 405 named destinations out of 1000 (max. 500000)
  225 words of extra memory for PDF output out of 10000 (max. 10000000)
 
