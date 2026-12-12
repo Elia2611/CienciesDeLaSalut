@@ -753,17 +753,99 @@ where:
 \label{eq:model3}
   \text{log}(P) = \beta_0 + \beta_1 \text{log}(S) + \beta_2 Z + \epsilon.
 \end{equation}
-  
-  \item Write $\beta_0, \beta_1, \beta_2$ and $\epsilon$ as a function of $\gamma_0, \gamma_1, \gamma_2$ and $\delta$.
-  
-  \item What are the units of $\beta_0, \beta_1, \beta_2$ and $\epsilon$? Why?
-  
-  \item What are the units of $\gamma_0, \gamma_1, \gamma_2$ and $\delta$? Why?
-  
-  \item What probability distribution follows $\epsilon$? Why?
-  
 
-  
+Considering model (\ref{eq:model2}):
+
+\begin{equation*}
+P = \gamma_0 S^{\gamma_1} \gamma_2^Z \delta
+\end{equation*}
+
+Before applying the logarithm to both sides of the equation, it is imperative to ensure that $\gamma_0 S^{\gamma_1} \gamma_2^Z \delta$ is positive (a necessary condition for the natural logarithm to be well-defined). We have $P>0$ and $S>0$ because they are positive quantities, and $\delta>0$ because its distribution (LogN$(\mu = 0, \sigma^2)$) is strictly positive. In addition, to apply this transformation, $\gamma_0$, $\gamma_1$, and $\gamma_2$ will be assumed to be positive. Therefore, the logarithm can be applied to both sides of the equation:
+\begin{equation*}
+\text{log}(P) = \text{log}\left(\gamma_0 S^{\gamma_1} \gamma_2^Z \delta\right)
+\end{equation*}
+
+Using the following property of logarithms:
+\begin{itemize}
+\item $\text{log}(ab) = \text{log}(a) + \text{log}(b)$
+\end{itemize}
+
+\begin{equation*}
+\text{log}(P) = \text{log}(\gamma_0) + \text{log}(S^{\gamma_1}) + \text{log}(\gamma_2^Z) + \text{log}(\delta)
+\end{equation*}
+
+\begin{itemize}
+\item $\text{log}(a^b) = b \text{log}(a)$
+\end{itemize}
+
+\begin{equation*}
+\text{log}(P) = \text{log}(\gamma_0) + \gamma_1\text{log}(S) + Z\text{log}(\gamma_2) + \text{log}(\delta)
+\end{equation*}
+
+Now, by defining:
+\begin{itemize}
+ \item $\beta_0 = \text{log}(\gamma_0)$
+ \item $\beta_1 = \gamma_1$
+ \item $\beta_2 = \text{log}(\gamma_2)$
+ \item $\epsilon = \text{log}(\delta)$
+\end{itemize}
+
+The expression can be rewritten as the linear regression model (\ref{eq:model3}):
+\begin{equation*}
+ \text{log}(P) = \beta_0 + \beta_1 \text{log}(S) + \beta_2 Z + \epsilon.
+\end{equation*}
+
+\vspace{0.5cm}
+
+ \item Write $\beta_0, \beta_1, \beta_2$ and $\epsilon$ as a function of $\gamma_0, \gamma_1, \gamma_2$ and $\delta$.
+ 
+From the derivation above:
+\begin{itemize}
+ \item $\beta_0 = \text{log}(\gamma_0)$
+ \item $\beta_1 = \gamma_1$
+ \item $\beta_2 = \text{log}(\gamma_2)$
+ \item $\epsilon = \text{log}(\delta)$
+\end{itemize}
+
+\vspace{0.5cm}
+
+ \item What are the units of $\beta_0, \beta_1, \beta_2$ and $\epsilon$? Why?
+ 
+In an additive equation, all terms must have the same units. Since $P$ is dimensionless, its natural logarithm (log$(P)$) is also dimensionless, therefore every additive term on the right-hand side of the equation must be dimensionless:
+\begin{itemize}
+ \item $\beta_0$ and $\epsilon$: since they are additive terms, they must be dimensionless.
+ \item $\beta_1$: its corresponding term $\beta_1 \text{log}(S)$ must have no units. Since $S$ has no units, its logarithm also has no units, and therefore $\beta_1$ must also be unitless (in a product, to obtain a dimensionless result, the units of both terms must cancel out).
+ \item $\beta_2$: its corresponding term $\beta_2 Z$ must have no units. Since $Z$ has no units, $\beta_2$ must also be unitless.
+\end{itemize}
+
+\vspace{0.5cm}
+
+ \item What are the units of $\gamma_0, \gamma_1, \gamma_2$ and $\delta$? Why?
+ 
+Using the relationships found in Question 2 ($\beta_0 = \log(\gamma_0)$, $\beta_1 = \gamma_1$, $\beta_2 = \log(\gamma_2)$, and $\epsilon = \log(\delta)$) and the fact established in Question 3 that $\beta_0$, $\beta_1$, $\beta_2$, and $\epsilon$ are all unitless, the units of $\gamma_0$, $\gamma_1$, $\gamma_2$, and $\delta$ can be deduced directly by inverting those relationships:
+\begin{itemize}
+ \item $\gamma_1$: From Question 2, $\gamma_1 = \beta_1$. Since $\beta_1$ is unitless (from Question 3), $\gamma_1$ must also be unitless.
+ \item $\gamma_0$, $\gamma_2$, and $\delta$: Inverting the logarithmic relationships from Question 2 gives:
+\begin{equation*}
+\gamma_0 = e^{\beta_0}, \quad \gamma_2 = e^{\beta_2}, \quad \delta = e^{\epsilon}
+\end{equation*}
+In the same way as for the logarithmic function, the exponential function (exp$(x)$) of a unitless number results in a unitless quantity. Therefore, $\gamma_0$, $\gamma_2$, and $\delta$ are unitless.
+\end{itemize}
+
+\vspace{0.5cm}
+
+ \item What probability distribution follows $\epsilon$? Why?
+
+As seen earlier, $\epsilon = \text{log}(\delta)$, and $\delta$ follows a LogN$(\mu = 0, \sigma^2)$. By the definition of the log-normal distribution\footnote{\href{https://en.wikipedia.org/wiki/Log-normal_distribution}{https://en.wikipedia.org/wiki/Log-normal\_distribution}}, a positive random variable $X$ is log-normally distributed (i.e., $X \sim \text{LogN}(\mu, \sigma^2)$) if the natural logarithm of $X$ is normally distributed with mean $\mu$ and variance $\sigma^2$:
+\begin{equation*}
+\text{log}(X) \sim \mathcal{N}(\mu, \sigma^2)
+\end{equation*}
+
+Therefore, following this reasoning,
+\begin{equation*}
+\epsilon = \text{log}(\delta) \sim \mathcal{N}(0, \sigma^2)
+\end{equation*}
+that is, $\epsilon$ follows a normal distribution centred around $0$ with variance $\sigma^2$.
 \end{enumerate}
 
 
